@@ -1,274 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#09090b">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090b">
 <title>7MIDIAS HOST | Painel</title>
 <style>
-:root{
-  --bg:#09090b;--surface:#111114;--surface-2:#17171c;--surface-3:#202027;
-  --line:#292930;--text:#f5f5f7;--muted:#92929e;--red:#ef3434;--red-2:#b91f2a;
-  --green:#45d483;--yellow:#f5bd4f;--radius:18px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(180,25,38,.16),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{border:0;cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
-.sidebar{background:rgba(15,15,18,.94);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px}
-.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#ff5555,#a90f20);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 24px #e5222233}
-.brand-name{font-weight:850;letter-spacing:.3px;font-size:16px}
-.brand-sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1.4px}
-.nav-label{font-size:10px;color:#666672;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}
-nav{display:grid;gap:6px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:11px;background:transparent;color:#a5a5af;text-align:left;font-weight:650;transition:.18s}
-nav button .nav-icon{width:22px;text-align:center;font-size:16px}
-nav button:hover{background:#1b1b21;color:white}
-nav button.active{background:linear-gradient(90deg,#3a171b,#211316);color:#fff;border:1px solid #58252b}
-.nav-bottom{margin-top:auto}
-.account-mini{display:flex;align-items:center;gap:10px;background:#19191f;border:1px solid var(--line);padding:12px;border-radius:13px;min-width:0}
-.avatar{width:34px;height:34px;border-radius:50%;background:#34343d;display:grid;place-items:center;color:#fff;font-weight:800;flex-shrink:0}
-.account-mini strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.account-mini small{color:var(--muted);font-size:11px}
-.main-area{min-width:0}
-.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,48px);background:#0c0c0fbb;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
-.breadcrumb{font-size:13px;color:var(--muted)}
-.breadcrumb strong{color:#fff}
-.top-actions{display:flex;align-items:center;gap:10px}
-.plan-chip{font-size:11px;font-weight:800;color:#ffb2b2;background:#32171b;border:1px solid #542329;padding:7px 10px;border-radius:30px}
-.btn{padding:10px 15px;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--red-2));color:white;font-weight:750;font-size:13px;box-shadow:0 7px 20px #e5222224;transition:transform .15s,filter .15s}
-.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
-.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn.secondary{background:#222229;color:#e7e7eb;box-shadow:none;border:1px solid #34343c}
-.btn.ghost{background:transparent;color:#b5b5bf;box-shadow:none}
-.content{max-width:1400px;margin:0 auto;padding:34px clamp(18px,4vw,48px) 60px}
-.section{display:none;animation:appear .2s ease}
-.section.active{display:block}
-@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
-.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f06b6b;font-weight:850;margin-bottom:9px}
-h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:0 0 8px}
-h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
-.subtitle,.muted{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
-.card{background:linear-gradient(145deg,#17171c,#111114);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0;box-shadow:0 12px 35px #00000018}
-.stat-card{position:relative;overflow:hidden}
-.stat-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#e52b2b0d;right:-35px;top:-35px}
-.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}
-.stat-icon{width:34px;height:34px;border-radius:11px;background:#2c191d;display:grid;place-items:center;font-size:16px}
-.stat{font-size:30px;font-weight:850;letter-spacing:-1px;margin-top:15px}
-.stat-note{font-size:11px;color:#858590;margin-top:5px}
-.welcome{background:linear-gradient(110deg,#301317,#171216 62%,#17171c);border-color:#54252b;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative}
-.welcome:after{content:"7";font-size:180px;font-weight:950;line-height:1;color:#ffffff08;position:absolute;right:40px;top:-34px}
-.welcome-copy{position:relative;z-index:1;max-width:560px}
-.welcome h2{font-size:22px;margin-bottom:8px}
-.welcome .btn{margin-top:18px}
-.welcome-symbol{font-size:48px;opacity:.85;position:relative;z-index:1;margin-right:24px}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}
-.section-title h2{margin:0}
-.project-list{display:grid;gap:12px}
-.project-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#151519;border:1px solid var(--line);padding:16px;border-radius:14px}
-.project-left{display:flex;align-items:center;gap:13px;min-width:0}
-.project-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#2b191d;font-size:19px;flex-shrink:0}
-.project-info{min-width:0}
-.project-info strong{display:block;overflow-wrap:anywhere;font-size:14px}
-.project-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.project-actions{display:flex;gap:8px;flex-wrap:wrap}
-.status{display:inline-flex;align-items:center;gap:6px;color:#f3c86d;background:#302719;border:1px solid #574321;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
-.status:before{content:"";width:6px;height:6px;background:#e8b34f;border-radius:50%}
-.upload-box{border:1px dashed #5a3439;background:#171316;border-radius:16px;padding:30px;text-align:center}
-.upload-symbol{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:#32191e;display:grid;place-items:center;font-size:25px}
-.upload-label{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;background:#e52222;color:#fff;padding:12px 17px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
-input[type=file]{display:none}
-.progress{height:9px;background:#303038;border-radius:20px;overflow:hidden;margin-top:17px;display:none}
-#bar{height:100%;width:0;background:linear-gradient(90deg,#e52222,#ff6b6b);transition:width .2s}
-.form-select,.text-input{width:100%;padding:12px 13px;background:#0c0c0f;color:#eee;border:1px solid #373740;border-radius:10px;margin:8px 0 12px;outline:none}
-.form-select:focus,.text-input:focus,#editor:focus{border-color:#a83b43}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
-.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1b21;border:1px solid #2c2c34;padding:13px 14px;border-radius:10px;margin-top:8px;cursor:pointer;transition:.15s}
-.file-item:hover{background:#25252d;border-color:#45454f}
-.file-name{overflow-wrap:anywhere;font-size:13px}
-#editor{width:100%;min-height:310px;background:#09090c;color:#e8e8ec;border:1px solid #373740;border-radius:11px;padding:15px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.6;resize:vertical;outline:none}
-#logs{background:#08080a;color:#7fe0a0;padding:17px;border:1px solid #292930;border-radius:12px;min-height:180px;max-height:430px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace}
-.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #34343b;border-radius:12px;font-size:13px}
-.account-detail{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:16px}
-.account-detail .avatar{width:64px;height:64px;font-size:22px}
-.toast{position:fixed;right:20px;bottom:20px;background:#202027;border:1px solid #42424b;color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:20;max-width:min(380px,calc(100vw - 40px));font-size:13px;display:none}
-#message,#editorMessage{font-size:12px;margin-top:12px;overflow-wrap:anywhere}
-.mobile-brand{display:none}
-@media(max-width:900px){.app{grid-template-columns:210px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:680px){
- .app{display:block}.sidebar{height:auto;position:relative;padding:13px 14px 10px;border-right:0;border-bottom:1px solid var(--line);gap:12px}
- .brand{padding:0 4px}.brand-mark{width:34px;height:34px}.brand-name{font-size:14px}
- .nav-label,.nav-bottom{display:none}nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}
- nav button{width:auto;min-width:max-content;padding:10px 11px;font-size:12px;gap:7px}
- nav button .nav-icon{font-size:14px}
- .topbar{height:56px;padding:0 16px}.content{padding:24px 15px 45px}
- .grid{grid-template-columns:1fr;gap:10px}.stat{font-size:26px}
- .page-head{align-items:flex-start;flex-direction:column}
- .welcome{align-items:flex-start}.welcome-symbol{display:none}
- .project-card{align-items:flex-start;flex-direction:column}.project-actions{width:100%}.project-actions button{flex:1}
- .card{padding:17px}
-}
-</style>
-</head>
-<body>
-<div class="app">
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-mark">7</div>
-      <div><div class="brand-name">7MIDIAS HOST</div><div class="brand-sub">PAINEL DE CONTROLE</div></div>
-    </div>
-
-    <div>
-      <div class="nav-label">MENU PRINCIPAL</div>
-      <nav>
-        <button class="active" data-page="inicio"><span class="nav-icon">▦</span>Visão geral</button>
-        <button data-page="hospedagens"><span class="nav-icon">◈</span>Hospedagens</button>
-        <button data-page="upload"><span class="nav-icon">↑</span>Enviar projeto</button>
-        <button data-page="arquivos"><span class="nav-icon">▤</span>Arquivos</button>
-        <button data-page="console"><span class="nav-icon">⌘</span>Console</button>
-        <button data-page="conta"><span class="nav-icon">◎</span>Minha conta</button>
-      </nav>
-    </div>
-
-    <div class="nav-bottom">
-      <div class="nav-label">SUA CONTA</div>
-      <div class="account-mini">
-        <div class="avatar" id="sideAvatar">7</div>
-        <div style="min-width:0"><strong id="sideUsername">Carregando...</strong><small>Plano gratuito</small></div>
-      </div>
-    </div>
-  </aside>
-
-  <div class="main-area">
-    <header class="topbar">
-      <div class="breadcrumb">7MIDIAS HOST <span style="color:#555"> / </span><strong id="currentPage">Visão geral</strong></div>
-      <div class="top-actions"><span class="plan-chip">PLANO GRATUITO</span><button class="btn secondary" id="logout">Sair</button></div>
-    </header>
-
-    <main class="content">
-      <section class="section active" id="inicio">
-        <div class="page-head">
-          <div><div class="eyebrow">CENTRAL DE CONTROLE</div><h1>Visão geral</h1><p class="subtitle">Acompanhe seus projetos e gerencie sua hospedagem.</p></div>
-        </div>
-        <div class="grid">
-          <div class="card stat-card"><div class="stat-top">Projetos enviados <span class="stat-icon">◈</span></div><div class="stat" id="total">0</div><div class="stat-note">Projetos registrados neste navegador</div></div>
-          <div class="card stat-card"><div class="stat-top">Limite por envio <span class="stat-icon">⇧</span></div><div class="stat">250 MB</div><div class="stat-note">Tamanho máximo de cada arquivo ZIP</div></div>
-          <div class="card stat-card"><div class="stat-top">Seu plano <span class="stat-icon">✦</span></div><div class="stat">Gratuito</div><div class="stat-note">Sem cobrança</div></div>
-        </div>
-        <div class="card welcome">
-          <div class="welcome-copy"><div class="eyebrow">BEM-VINDO À 7MIDIAS</div><h2>Sua central de hospedagem, em um só lugar.</h2><p class="subtitle">Envie seus projetos, organize arquivos e acompanhe as atividades do painel.</p><button class="btn" onclick="window.pagina('upload')">＋ Enviar novo projeto</button></div>
-          <div class="welcome-symbol">⌁</div>
-        </div>
-        <div class="section-title"><h2>Projetos recentes</h2><button class="btn ghost" onclick="window.pagina('hospedagens')">Ver todos →</button></div>
-        <div id="recentProjects" class="project-list"><div class="empty">Seus projetos aparecerão aqui.</div></div>
-      </section>
-
-      <section class="section" id="hospedagens">
-        <div class="page-head"><div><div class="eyebrow">SEUS PROJETOS</div><h1>Hospedagens</h1><p class="subtitle">Visualize e organize os projetos que você enviou.</p></div><button class="btn" onclick="window.pagina('upload')">＋ Novo projeto</button></div>
-        <div id="lista" class="project-list"><div class="empty">Nenhum projeto enviado ainda.</div></div>
-      </section>
-
-      <section class="section" id="upload">
-        <div class="page-head"><div><div class="eyebrow">ADICIONAR PROJETO</div><h1>Enviar projeto</h1><p class="subtitle">Envie os arquivos do seu bot em um pacote ZIP.</p></div></div>
-        <div class="card">
-          <div class="upload-box">
-            <div class="upload-symbol">⇧</div><h2>Faça upload do seu projeto</h2>
-            <p class="muted">Selecione um arquivo ZIP com até 250 MB.</p>
-            <label class="upload-label" for="arquivo">Selecionar arquivo ZIP</label>
-            <input type="file" id="arquivo" accept=".zip,application/zip">
-            <p id="fileName" class="muted" style="margin-top:14px">Nenhum arquivo selecionado.</p>
-          </div>
-          <div class="actions" style="justify-content:flex-end"><button id="send" class="btn" disabled>Enviar projeto</button></div>
-          <div class="progress" id="progress"><div id="bar"></div></div>
-          <p id="message" class="muted"></p>
-        </div>
-        <p class="muted">Dica: não inclua senhas, tokens ou arquivos com credenciais pessoais no ZIP.</p>
-      </section>
-
-      <section class="section" id="arquivos">
-        <div class="page-head"><div><div class="eyebrow">GERENCIAMENTO</div><h1>Gerenciador de arquivos</h1><p class="subtitle">Navegue pelas pastas e edite os arquivos do projeto.</p></div></div>
-        <div class="card">
-          <label class="muted" for="projectSelect">Projeto selecionado</label>
-          <select id="projectSelect" class="form-select"><option value="">Nenhum projeto selecionado</option></select>
-          <div class="actions"><button class="btn" onclick="carregarArquivos()">↻ Atualizar</button><button class="btn secondary" onclick="criarArquivo()">＋ Novo arquivo</button><button class="btn secondary" onclick="criarPasta()">＋ Nova pasta</button></div>
-          <p class="muted" id="caminhoAtual">Pasta: /</p>
-          <div id="fileList"><div class="empty">Selecione um projeto para visualizar os arquivos.</div></div>
-        </div>
-        <div class="card" id="editorCard" style="display:none">
-          <div class="section-title" style="margin-top:0"><h2 id="editorTitle">Editar arquivo</h2><span class="status">Editor</span></div>
-          <textarea id="editor" spellcheck="false"></textarea>
-          <div class="actions"><button id="saveFile" class="btn">Salvar alterações</button><button class="btn secondary" id="deleteFile">Excluir arquivo</button></div>
-          <p id="editorMessage" class="muted"></p>
-        </div>
-      </section>
-
-      <section class="section" id="console">
-        <div class="page-head"><div><div class="eyebrow">ATIVIDADE DO PAINEL</div><h1>Console</h1><p class="subtitle">Histórico local das ações realizadas nesta sessão do painel.</p></div></div>
-        <div class="card"><div class="section-title" style="margin-top:0"><h2>Registro de atividades</h2><span class="status">Painel</span></div><div id="logs">[7MIDIAS HOST] Painel iniciado.</div></div>
-        <p class="muted">Este console registra ações do painel. Ele ainda não exibe logs de execução de bots.</p>
-      </section>
-
-      <section class="section" id="conta">
-        <div class="page-head"><div><div class="eyebrow">PERFIL</div><h1>Minha conta</h1><p class="subtitle">Informações da sua conta conectada.</p></div></div>
-        <div class="card account-detail"><div class="avatar" id="accountAvatar">7</div><div><h2 id="username">Carregando...</h2><p class="muted">Conta conectada pelo Discord</p><p class="muted" id="userId"></p></div></div>
-      </section>
-    </main>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-
+:root{color-scheme:dark;--bg:#09090c;--card:#15151b;--line:#292932;--muted:#a1a1ad;--red:#ed343b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fa;font:15px Arial,sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:230px 1fr}.side{background:#101014;border-right:1px solid var(--line);padding:22px 15px}.brand{font-size:19px;font-weight:900;padding:8px 10px 25px}.brand b{color:var(--red)}nav{display:grid;gap:7px}button{font:inherit;cursor:pointer;border:0}.nav{padding:13px;text-align:left;border-radius:10px;background:transparent;color:#bbb}.nav.active,.nav:hover{background:#32191d;color:#fff}.main{min-width:0}.top{height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#101014}.content{padding:28px;max-width:1200px;margin:auto}.page{display:none}.page.active{display:block}.muted{color:var(--muted);font-size:13px;line-height:1.5}h1{font-size:29px;margin:0 0 8px}h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:15px}.stat{font-size:27px;font-weight:bold;margin-top:12px}.welcome{background:linear-gradient(110deg,#351519,#17151a);border-color:#633039}.btn{background:var(--red);color:white;padding:11px 15px;border-radius:9px;font-weight:bold}.btn.secondary{background:#292932;color:#eee}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap;margin:13px 0}.input,select,textarea{width:100%;padding:12px;background:#0c0c10;border:1px solid #3a3a44;border-radius:9px;color:white;margin:8px 0 13px}.upload{display:block;border:1px dashed #74434a;border-radius:13px;padding:25px;text-align:center;background:#1b1418}.upload input{display:block;max-width:100%;margin:15px auto}.progress{height:8px;background:#333;border-radius:8px;overflow:hidden;display:none;margin-top:12px}.bar{height:100%;width:0;background:var(--red)}.item{padding:13px;background:#202027;border:1px solid #33333d;border-radius:9px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}.item button{background:#34343e;color:white;border-radius:7px;padding:8px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #393943;border-radius:10px}#logs{white-space:pre-wrap;background:#080809;color:#8ee6a8;padding:15px;border-radius:10px;min-height:160px;overflow-wrap:anywhere}#toast{display:none;position:fixed;bottom:18px;right:18px;background:#292932;border:1px solid #555;padding:13px 17px;border-radius:10px;z-index:5;max-width:90vw}
+@media(max-width:700px){.layout{display:block}.side{padding:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:5px 8px 12px}nav{display:flex;overflow-x:auto}nav .nav{white-space:nowrap;padding:10px}.top{height:55px;padding:0 14px}.content{padding:20px 14px}.grid{grid-template-columns:1fr}h1{font-size:25px}}
+</style></head>
+<body><div class="layout"><aside class="side"><div class="brand"><b>7</b> MIDIAS HOST</div><nav>
+<button class="nav active" data-page="inicio">Visão geral</button><button class="nav" data-page="hospedagens">Hospedagens</button><button class="nav" data-page="upload">Enviar projeto</button><button class="nav" data-page="arquivos">Arquivos</button><button class="nav" data-page="console">Console</button><button class="nav" data-page="conta">Minha conta</button>
+</nav></aside><div class="main"><header class="top"><strong id="tituloTopo">Visão geral</strong><button class="btn secondary" id="logout">Sair</button></header><main class="content">
+<section class="page active" id="inicio"><p class="muted">CENTRAL DE CONTROLE</p><h1>Visão geral</h1><p class="muted">Gerencie seus projetos em um só lugar.</p><div class="grid"><div class="card">Projetos enviados<div class="stat" id="total">0</div></div><div class="card">Limite por ZIP<div class="stat">250 MB</div></div><div class="card">Seu plano<div class="stat">Gratuito</div></div></div><div class="card welcome"><h2>Bem-vindo à 7MIDIAS HOST</h2><p class="muted">Envie projetos e organize os arquivos do seu bot.</p><button class="btn" data-go="upload">+ Enviar projeto</button></div><h2>Projetos recentes</h2><div id="recentes" class="empty">Nenhum projeto enviado.</div></section>
+<section class="page" id="hospedagens"><p class="muted">SEUS PROJETOS</p><h1>Hospedagens</h1><p class="muted">Projetos ZIP enviados para sua conta.</p><div class="row"><button class="btn" data-go="upload">+ Novo projeto</button></div><div id="lista" class="empty">Nenhum projeto enviado.</div></section>
+<section class="page" id="upload"><p class="muted">ADICIONAR PROJETO</p><h1>Enviar projeto</h1><div class="card"><div class="upload"><h2>Selecione seu arquivo ZIP</h2><p class="muted">Tamanho máximo: 250 MB</p><input id="arquivo" type="file" accept=".zip,application/zip"><div id="fileName" class="muted">Nenhum arquivo selecionado.</div></div><div class="row" style="justify-content:flex-end"><button class="btn" id="send" disabled>Enviar projeto</button></div><div class="progress" id="progress"><div class="bar" id="bar"></div></div><p id="message" class="muted" aria-live="polite"></p></div></section>
+<section class="page" id="arquivos"><p class="muted">GERENCIAMENTO</p><h1>Arquivos</h1><div class="card"><label for="projectSelect" class="muted">Projeto</label><select id="projectSelect"><option value="">Selecione um projeto</option></select><div class="row"><button class="btn" id="refreshFiles">Atualizar</button><button class="btn secondary" id="newFile">Novo arquivo</button><button class="btn secondary" id="newFolder">Nova pasta</button></div><p class="muted" id="pathLabel">Pasta: /</p><div id="fileList" class="empty">Selecione um projeto.</div></div><div class="card" id="editorCard" hidden><h2 id="editorTitle">Editar arquivo</h2><textarea id="editor" rows="14" spellcheck="false"></textarea><div class="row"><button class="btn" id="saveFile">Salvar</button><button class="btn secondary" id="deleteFile">Excluir</button></div><p id="editorMessage" class="muted"></p></div></section>
+<section class="page" id="console"><p class="muted">ATIVIDADE DO PAINEL</p><h1>Console</h1><div class="card"><div id="logs">[7MIDIAS HOST] Painel iniciado.</div></div><p class="muted">Este registro mostra ações do painel, não a execução de bots.</p></section>
+<section class="page" id="conta"><p class="muted">PERFIL</p><h1>Minha conta</h1><div class="card"><h2 id="username">Carregando...</h2><p class="muted">Conta conectada pelo Discord</p><p class="muted" id="userId"></p></div></section>
+</main></div></div><div id="toast" role="status"></div>
 <script>
-const LIMITE=250*1024*1024;
-const arquivo=document.getElementById("arquivo");
-const send=document.getElementById("send");
-const message=document.getElementById("message");
-const fileName=document.getElementById("fileName");
-const progress=document.getElementById("progress");
-const bar=document.getElementById("bar");
-const lista=document.getElementById("lista");
-const logs=document.getElementById("logs");
-let projetos=[],usuarioId="",projetoAtual="",pastaAtual="",arquivoAtual="";
-const nomesPaginas={inicio:"Visão geral",hospedagens:"Hospedagens",upload:"Enviar projeto",arquivos:"Arquivos",console:"Console",conta:"Minha conta"};
-
-function toast(texto){const el=document.getElementById("toast");if(!el){alert(texto);return}el.textContent=texto;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3200)}
-function registrar(texto){const hora=new Date().toLocaleTimeString("pt-BR");logs.textContent+="\n["+hora+"] "+texto;logs.scrollTop=logs.scrollHeight}
-function pagina(nome){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- const sec=document.getElementById(nome);if(!sec)return;sec.classList.add("active");
- const botao=document.querySelector('nav button[data-page="'+nome+'"]');if(botao)botao.classList.add("active");
- document.getElementById("currentPage").textContent=nomesPaginas[nome]||nome;
-}
-// Navegação robusta: funciona também em botões adicionados dinamicamente.
-window.pagina = pagina;
-document.addEventListener("click", (evento) => {
- const botao = evento.target.closest("[data-page]");
- if (botao) {
-  evento.preventDefault();
-  pagina(botao.dataset.page);
- }
-});
-
-async function carregarConta(){
- try{
-  const resposta=await fetch("/api/me",{credentials:"include"});
-  if(!resposta.ok){location.href="/";return}
-  const dados=await resposta.json(),usuario=dados.user||{};
-  usuarioId=usuario.id||"";
-  const nome=usuario.global_name||usuario.username||"Usuário Discord";
-  document.getElementById("username").textContent=nome;
-  document.getElementById("sideUsername").textContent=nome;
-  document.getElementById("userId").textContent="ID Discord: "+usuarioId;
-  const inicial=nome.trim().charAt(0).toUpperCase()||"7";
-  document.getElementById("sideAvatar").textContent=inicial;
-  document.getElementById("accountAvatar").textContent=inicial;
-  carregarProjetos();registrar("Login verificado com sucesso.");
- }catch(erro){document.getElementById("username").textContent="Erro ao conectar"}
-}
-function salvarProjetos(){if(usuarioId)localStorage.setItem("7midias_projects_"+usuarioId,JSON.stringify(projetos))}
-function carregarProjetos(){
- try{projetos=JSON.parse(localStorage.getItem("7
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);const names={inicio:'Visão geral',hospedagens:'Hospedagens',upload:'Enviar projeto',arquivos:'Arquivos',console:'Console',conta:'Minha conta'};
+let projects=[],userId='',currentProject='',currentFolder='',currentFile='';
+function notify(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>$('toast').style.display='none',3500)}
+function log(msg){$('logs').textContent+='\n['+new Date().toLocaleTimeString('pt-BR')+'] '+msg}
+function page(id){if(!names[id])return;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id));$('tituloTopo').textContent=names[id];if(id==='arquivos'&&currentProject)loadFiles()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.go)));
+async function api(url,options={}){const response=await fetch(url,{credentials:'include',...options});let data={};try{data=await response.json()}catch(e){}if(!response.ok)throw new Error(data.error||'Falha na solicitação ('+response.status+').');return data}
+async function loadAccount(){try{const data=await api('/api/me');if(!data.loggedIn||!data.user){location.href='/';return}const u=data.user;userId=u.id||'';$('username').textContent=u.global_name||u.username||'Usuário Discord';$('userId').textContent='ID Discord: '+userId;loadProjects()}catch(e){$('username').textContent='Não foi possível carregar a conta';notify(e.message)}}
+function loadProjects(){try{projects=JSON.parse(localStorage.getItem('7midias_projects_'+userId)||'[]');if(!Array.isArray(projects))projects=[]}catch(e){projects=[]}renderProjects()}
+function saveProjects(){localStorage.setItem('7midias_projects_'+userId,JSON.stringify(projects))}
+function projectCard(p){const el=document.createElement('div');el.className='item';const label=document.createElement('span');label.textContent=p.name+' — '+(p.date||'');const b=document.createElement('button');b.textContent='Abrir arquivos';b.addEventListener('click',()=>{currentProject=p.id;$('projectSelect').value=p.id;currentFolder='';page('arquivos');loadFiles()});el.append(label,b);return el}
+function renderProjects(){ $('total').textContent=projects.length;const list=$('lista'),recent=$('recentes');list.replaceChildren();recent.replaceChildren();if(!projects.length){list.className='empty';list.textContent='Nenhum projeto enviado ainda.';recent.className='empty';recent.textContent='Nenhum projeto enviado.'}else{list.className='';recent.className='';projects.slice().reverse().forEach(p=>list.append(projectCard(p)));projects.slice(-3).reverse().forEach(p=>recent.append(projectCard(p)))}const select=$('projectSelect');const old=currentProject;select.replaceChildren(new Option('Selecione um projeto',''));projects.forEach(p=>select.add(new Option(p.name,p.id)));if(projects.some(p=>p.id===old))select.value=old}
+$('arquivo').addEventListener('change',()=>{const f=$('arquivo').files[0];$('send').disabled=true;$('message').textContent='';if(!f){$('fileName').textContent='Nenhum arquivo selecionado.';return}$('fileName').textContent=f.name;if(!f.name.toLowerCase().endsWith('.zip')){$('message').textContent='Escolha um arquivo ZIP.';return}if(f.size>250*1024*1024){$('message').textContent='O arquivo ultrapassa 250 MB.';return}$('send').disabled=false;$('message').textContent='Arquivo pronto para envio.'});
+$('send').addEventListener('click',()=>{const f=$('arquivo').files[0];if(!f)return;const fd=new FormData();fd.append('arquivo',f);const xhr=new XMLHttpRequest();$('send').disabled=true;$('progress').style.display='block';$('bar').style.width='0%';$('message').textContent='Enviando...';xhr.open('POST','/api/upload');xhr.withCredentials=true;xhr.upload.onprogress=e=>{if(e.lengthComputable){const n=Math.round(e.loaded/e.total*100);$('bar').style.width=n+'%';$('message').textContent='Enviando: '+n+'%'}};xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300&&d.success&&d.projectId){projects.push({id:d.projectId,name:f.name,date:new Date().toLocaleString('pt-BR')});saveProjects();renderProjects();$('message').textContent=d.message||'Projeto enviado!';$('arquivo').value='';$('fileName').textContent='Nenhum arquivo selecionado.';log('Projeto enviado: '+f.name);notify('Projeto enviado com sucesso!')}else{$('message').textContent=d.error||'Erro no envio.';$('send').disabled=false}};xhr.onerror=()=>{$('message').textContent='Erro de conexão. Tente novamente.';$('send').disabled=false};xhr.send(fd)});
+$('projectSelect').addEventListener('change',e=>{currentProject=e.target.value;currentFolder='';currentFile='';$('editorCard').hidden=true;if(currentProject)loadFiles();else{$('fileList').className='empty';$('fileList').textContent='Selecione um projeto.'}});
+async function loadFiles(){if(!currentProject){$('fileList').textContent='Selecione um projeto.';return}$('fileList').textContent='Carregando...';$('pathLabel').textContent='Pasta: /'+currentFolder;try{const d=await api('/api/files?project='+encodeURIComponent(currentProject)+'&path='+encodeURIComponent(currentFolder));$('fileList').replaceChildren();if(currentFolder){const back=document.createElement('div');back.className='item';back.textContent='← Voltar';back.addEventListener('click',()=>{currentFolder=currentFolder.split('/').slice(0,-1).join('/');loadFiles()});$('fileList').append(back)}if(!d.files||!d.files.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Pasta vazia.';$('fileList').append(empty)}(d.files||[]).forEach(item=>{const el=document.createElement('div');el.className='item';const label=document.createElement('span');label.textContent=(item.type==='folder'?'📁 ':'📄 ')+item.name;const action=document.createElement('span');action.className='muted';action.textContent=item.type==='folder'?'Abrir':'Editar';el.append(label,action);el.addEventListener('click',()=>{const path=currentFolder?currentFolder+'/'+item.name:item.name;if(item.type==='folder'){currentFolder=path;loadFiles()}else openFile(path)});$('fileList').append(el)})}catch(e){$('fileList').className='empty';$('fileList').textContent=e.message}}
+async function openFile(path){try{const d=await api('/api/files/read?project='+encodeURIComponent(currentProject)+'&path='+encodeURIComponent(path));currentFile=path;$('editorTitle').textContent='Editando: '+path;$('editor').value=d.content||'';$('editorMessage').textContent='';$('editorCard').hidden=false;log('Arquivo aberto: '+path)}catch(e){notify(e.message)}}
+$('refreshFiles').addEventListener('click',loadFiles);
+$('newFile').addEventListener('click',async()=>{if(!currentProject)return notify('Selecione um projeto primeiro.');const name=prompt('Nome do arquivo (ex.: index.js):');if(!name)return;try{await api('/api/files/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:currentProject,path:currentFolder?currentFolder+'/'+name:name,content:''})});notify('Arquivo criado.');loadFiles()}catch(e){notify(e.message)}});
+$('newFolder').addEventListener('click',async()=>{if(!currentProject)return notify('Selecione um projeto primeiro.');const name=prompt('Nome da pasta:');if(!name)return;try{await api('/api/files/mkdir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:currentProject,path:currentFolder?currentFolder+'/'+name:name})});notify('Pasta criada.');loadFiles()}catch(e){notify(e.message)}});
+$('saveFile').addEventListener('click',async()=>{if(!currentFile)return;const b=$('saveFile');b.disabled=true;$('editorMessage').textContent='Salvando...';try{await api('/api/files/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:currentProject,path:currentFile,content:$('editor').value})});$('editorMessage').textContent='Arquivo salvo com sucesso!';notify('Alterações salvas.');log('Arquivo salvo: '+currentFile)}catch(e){$('editorMessage').textContent=e.message}finally{b.disabled=false}});
+$('deleteFile').addEventListener('click',async()=>{if(!currentFile)return;if(!confirm('Deseja excluir este arquivo?'))return;try{await api('/api/files/delete',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:currentProject,path:currentFile})});log('Arquivo excluído: '+currentFile);currentFile='';$('editorCard').hidden=true;notify('Arquivo excluído.');loadFiles()}catch(e){notify(e.message)}});
+$('logout').addEventListener('click',async()=>{try{await fetch('/auth/logout',{method:'POST',credentials:'include'})}finally{location.href='/'}});
+loadAccount();
+})();
+</script></body></html>
