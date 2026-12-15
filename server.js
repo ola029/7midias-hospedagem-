@@ -21,8 +21,12 @@ app.use(session({
   }
 }));
 
+// Sistema de upload
+app.use(require("./uploads"));
+
 const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
+
 const REDIRECT_URI =
   "https://sevenmidias-hospedagem.onrender.com/auth/discord/callback";
 
@@ -49,9 +53,7 @@ app.get("/auth/discord", (req, res) => {
     state
   });
 
-  res.redirect(
-    "https://discord.com/oauth2/authorize?" + params.toString()
-  );
+  res.redirect("https://discord.com/oauth2/authorize?" + params.toString());
 });
 
 app.get("/auth/discord/callback", async (req, res) => {
@@ -149,4 +151,3 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log("7MIDIAS HOST online na porta " + PORT);
 });
-  
