@@ -30,9 +30,15 @@ input[type=file]{display:none}
 .upload{display:inline-block;background:#e52222;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
 .progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:15px;display:none}
 #bar{height:100%;width:0;background:#e52222;transition:width .2s}
-.bot{background:#202020;padding:15px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
-#console{background:#050505;color:#60e88c;padding:15px;border-radius:8px;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.bot,.file-item{background:#202020;padding:14px;border-radius:9px;margin-top:10px;overflow-wrap:anywhere}
+.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.file-item:hover{background:#303030}
+.file-name{overflow-wrap:anywhere}
+#editor{width:100%;min-height:300px;background:#080808;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;font-family:monospace;font-size:14px;resize:vertical}
+select,input[type=text]{width:100%;padding:12px;background:#080808;color:white;border:1px solid #444;border-radius:7px;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 #message{overflow-wrap:anywhere}
+#logs{background:#050505;color:#60e88c;padding:15px;border-radius:8px;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:650px){
 .layout{display:block}
 nav{width:100%;display:flex;overflow-x:auto;padding:10px}
@@ -50,11 +56,11 @@ main{padding:15px}
 </header>
 
 <div class="layout">
-
 <nav>
 <button class="active" data-page="inicio">Início</button>
 <button data-page="hospedagens">Hospedagens</button>
 <button data-page="upload">Enviar bot</button>
+<button data-page="arquivos">Arquivos</button>
 <button data-page="console">Console</button>
 <button data-page="conta">Minha conta</button>
 </nav>
@@ -67,15 +73,13 @@ main{padding:15px}
 
 <div class="grid">
 <div class="card">
-<div class="muted">Hospedagens enviadas</div>
+<div class="muted">Projetos enviados</div>
 <div class="stat" id="total">0</div>
 </div>
-
 <div class="card">
 <div class="muted">Limite de upload</div>
 <div class="stat">250 MB</div>
 </div>
-
 <div class="card">
 <div class="muted">Plano atual</div>
 <div class="stat">Gratuito</div>
@@ -84,45 +88,62 @@ main{padding:15px}
 
 <div class="card">
 <h2>Comece agora</h2>
-<p class="muted">Envie seu primeiro arquivo ZIP para a 7MIDIAS HOST.</p>
+<p class="muted">Envie seu arquivo ZIP e gerencie os arquivos do projeto.</p>
 <button onclick="pagina('upload')">Enviar meu bot</button>
 </div>
 </section>
 
 <section class="section" id="hospedagens">
 <h1>Minhas hospedagens</h1>
-<p class="muted">Arquivos enviados nesta sessão do painel.</p>
+<p class="muted">Seus projetos enviados.</p>
 <div id="lista">
-<p class="muted">Nenhum arquivo enviado ainda.</p>
+<p class="muted">Nenhum projeto enviado ainda.</p>
 </div>
 </section>
 
 <section class="section" id="upload">
 <h1>Enviar bot</h1>
-
 <div class="card">
 <h2>Upload de arquivo</h2>
 <p class="muted">Selecione um arquivo ZIP de até 250 MB.</p>
-
 <label class="upload" for="arquivo">Selecionar arquivo ZIP</label>
 <input type="file" id="arquivo" accept=".zip,application/zip">
-
 <p id="fileName" class="muted">Nenhum arquivo selecionado.</p>
-
 <button id="send" disabled>Enviar arquivo</button>
-
-<div class="progress" id="progress">
-<div id="bar"></div>
-</div>
-
+<div class="progress" id="progress"><div id="bar"></div></div>
 <p id="message"></p>
 </div>
+</section>
+
+<section class="section" id="arquivos">
+<h1>Gerenciador de arquivos</h1>
 
 <div class="card">
-<h3>Requisitos</h3>
-<p class="muted">• Arquivo no formato ZIP</p>
-<p class="muted">• Tamanho máximo configurado: 250 MB</p>
-<p class="muted">• O envio depende dos limites da hospedagem do servidor.</p>
+<p class="muted">Selecione o projeto que deseja gerenciar.</p>
+<select id="projectSelect">
+<option value="">Nenhum projeto selecionado</option>
+</select>
+
+<div class="actions">
+<button onclick="carregarArquivos()">Atualizar</button>
+<button class="secondary" onclick="criarArquivo()">Novo arquivo</button>
+<button class="secondary" onclick="criarPasta()">Nova pasta</button>
+</div>
+
+<p class="muted" id="caminhoAtual">Pasta: /</p>
+<div id="fileList">
+<p class="muted">Selecione um projeto para visualizar os arquivos.</p>
+</div>
+</div>
+
+<div class="card" id="editorCard" style="display:none">
+<h2 id="editorTitle">Editar arquivo</h2>
+<textarea id="editor" spellcheck="false"></textarea>
+<div class="actions">
+<button id="saveFile">Salvar alterações</button>
+<button class="secondary" id="deleteFile">Excluir arquivo</button>
+</div>
+<p id="editorMessage" class="muted"></p>
 </div>
 </section>
 
@@ -147,75 +168,143 @@ main{padding:15px}
 </div>
 
 <script>
-const LIMITE = 250 * 1024 * 1024;
+const LIMITE=250*1024*1024;
 
-const arquivo = document.getElementById("arquivo");
-const send = document.getElementById("send");
-const message = document.getElementById("message");
-const fileName = document.getElementById("fileName");
-const progress = document.getElementById("progress");
-const bar = document.getElementById("bar");
-const lista = document.getElementById("lista");
-const logs = document.getElementById("logs");
+const arquivo=document.getElementById("arquivo");
+const send=document.getElementById("send");
+const message=document.getElementById("message");
+const fileName=document.getElementById("fileName");
+const progress=document.getElementById("progress");
+const bar=document.getElementById("bar");
+const lista=document.getElementById("lista");
+const logs=document.getElementById("logs");
 
-let arquivosEnviados = [];
+let projetos=[];
+let usuarioId="";
+let projetoAtual="";
+let pastaAtual="";
+let arquivoAtual="";
 
 function registrar(texto){
-const hora = new Date().toLocaleTimeString();
-logs.textContent += "\n[" + hora + "] " + texto;
+const hora=new Date().toLocaleTimeString();
+logs.textContent+="\n["+hora+"] "+texto;
 }
 
 function pagina(nome){
-document.querySelectorAll(".section").forEach(s=>{
-s.classList.remove("active");
-});
-document.querySelectorAll("nav button").forEach(b=>{
-b.classList.remove("active");
-});
-
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 document.getElementById(nome).classList.add("active");
-
-const botao = document.querySelector('[data-page="'+nome+'"]');
+const botao=document.querySelector('[data-page="'+nome+'"]');
 if(botao)botao.classList.add("active");
 }
 
 document.querySelectorAll("nav button").forEach(botao=>{
-botao.addEventListener("click",()=>{
-pagina(botao.dataset.page);
-});
+botao.addEventListener("click",()=>pagina(botao.dataset.page));
 });
 
 async function carregarConta(){
 try{
-const resposta = await fetch("/api/me",{credentials:"include"});
+const resposta=await fetch("/api/me",{credentials:"include"});
+if(!resposta.ok){location.href="/";return;}
 
-if(!resposta.ok){
-location.href="/";
+const dados=await resposta.json();
+const usuario=dados.user;
+
+usuarioId=usuario.id;
+document.getElementById("username").textContent=
+usuario.global_name||usuario.username||"Usuário Discord";
+document.getElementById("userId").textContent="ID Discord: "+usuarioId;
+
+carregarProjetos();
+registrar("Login verificado com sucesso.");
+}catch(erro){
+document.getElementById("username").textContent="Erro ao conectar";
+}
+}
+
+function salvarProjetos(){
+if(!usuarioId)return;
+localStorage.setItem("7midias_projects_"+usuarioId,JSON.stringify(projetos));
+}
+
+function carregarProjetos(){
+try{
+projetos=JSON.parse(localStorage.getItem("7midias_projects_"+usuarioId)||"[]");
+if(!Array.isArray(projetos))projetos=[];
+}catch(e){projetos=[];}
+
+atualizarLista();
+atualizarSelect();
+}
+
+function atualizarLista(){
+document.getElementById("total").textContent=projetos.length;
+lista.innerHTML="";
+
+if(projetos.length===0){
+lista.textContent="Nenhum projeto enviado ainda.";
+lista.className="muted";
 return;
 }
 
-const dados = await resposta.json();
-const usuario = dados.user;
+lista.className="";
 
-document.getElementById("username").textContent =
-usuario.global_name || usuario.username || "Usuário Discord";
+projetos.forEach(projeto=>{
+const div=document.createElement("div");
+div.className="bot";
 
-document.getElementById("userId").textContent =
-"ID Discord: " + (usuario.id || "Não disponível");
+const nome=document.createElement("strong");
+nome.textContent=projeto.name;
 
-registrar("Login verificado com sucesso.");
+const data=document.createElement("p");
+data.className="muted";
+data.textContent="Enviado em: "+projeto.date;
 
-}catch(erro){
-document.getElementById("username").textContent="Erro ao conectar";
-registrar("Não foi possível verificar a conta.");
+const abrir=document.createElement("button");
+abrir.textContent="Gerenciar arquivos";
+abrir.onclick=()=>{
+selecionarProjeto(projeto.id);
+pagina("arquivos");
+};
+
+div.append(nome,data,abrir);
+lista.appendChild(div);
+});
+}
+
+function atualizarSelect(){
+const select=document.getElementById("projectSelect");
+select.innerHTML='<option value="">Selecione um projeto</option>';
+
+projetos.forEach(projeto=>{
+const option=document.createElement("option");
+option.value=projeto.id;
+option.textContent=projeto.name;
+select.appendChild(option);
+});
+
+if(projetoAtual&&projetos.some(p=>p.id===projetoAtual)){
+select.value=projetoAtual;
 }
 }
+
+function selecionarProjeto(id){
+projetoAtual=id;
+pastaAtual="";
+arquivoAtual="";
+document.getElementById("projectSelect").value=id;
+document.getElementById("editorCard").style.display="none";
+carregarArquivos();
+}
+
+document.getElementById("projectSelect").addEventListener("change",e=>{
+selecionarProjeto(e.target.value);
+});
 
 arquivo.addEventListener("change",()=>{
-const file = arquivo.files[0];
-
-send.disabled = true;
-message.textContent = "";
+const file=arquivo.files[0];
+send.disabled=true;
+message.textContent="";
 
 if(!file){
 fileName.textContent="Nenhum arquivo selecionado.";
@@ -230,7 +319,7 @@ return;
 }
 
 if(file.size>LIMITE){
-message.textContent="O arquivo ultrapassa o limite de 250 MB.";
+message.textContent="O arquivo ultrapassa 250 MB.";
 return;
 }
 
@@ -246,7 +335,6 @@ const formData=new FormData();
 formData.append("arquivo",file);
 
 const xhr=new XMLHttpRequest();
-
 send.disabled=true;
 progress.style.display="block";
 bar.style.width="0%";
@@ -255,7 +343,7 @@ message.textContent="Iniciando envio...";
 xhr.open("POST","/api/upload");
 xhr.withCredentials=true;
 
-xhr.upload.onprogress=(event)=>{
+xhr.upload.onprogress=event=>{
 if(event.lengthComputable){
 const porcentagem=Math.round(event.loaded/event.total*100);
 bar.style.width=porcentagem+"%";
@@ -265,27 +353,27 @@ message.textContent="Enviando: "+porcentagem+"%";
 
 xhr.onload=()=>{
 let resposta={};
+try{resposta=JSON.parse(xhr.responseText);}catch(e){}
 
-try{
-resposta=JSON.parse(xhr.responseText);
-}catch(e){}
-
-if(xhr.status>=200 && xhr.status<300 && resposta.success){
-message.textContent="✓ "+resposta.message;
-registrar("Arquivo recebido: "+file.name);
-
-arquivosEnviados.push({
+if(xhr.status>=200&&xhr.status<300&&resposta.success&&resposta.projectId){
+projetos.push({
+id:resposta.projectId,
 name:file.name,
-date:new Date().toLocaleString("pt-BR"),
-filename:resposta.filename
+date:new Date().toLocaleString("pt-BR")
 });
 
+salvarProjetos();
 atualizarLista();
+atualizarSelect();
+
+message.textContent="✓ "+resposta.message;
+registrar("Projeto enviado e extraído: "+file.name);
+
 arquivo.value="";
 fileName.textContent="Nenhum arquivo selecionado.";
 }else{
-message.textContent=resposta.error || "Erro no envio. Verifique o servidor.";
-registrar("Falha no envio de arquivo.");
+message.textContent=resposta.error||"Erro no envio.";
+registrar("Falha no envio.");
 }
 
 send.disabled=true;
@@ -294,50 +382,218 @@ send.disabled=true;
 xhr.onerror=()=>{
 message.textContent="Erro de conexão com o servidor.";
 send.disabled=false;
-registrar("Erro de conexão.");
 };
 
 xhr.send(formData);
 });
 
-function atualizarLista(){
-document.getElementById("total").textContent=arquivosEnviados.length;
-
-if(arquivosEnviados.length===0){
-lista.innerHTML='<p class="muted">Nenhum arquivo enviado ainda.</p>';
+async function carregarArquivos(){
+if(!projetoAtual){
+document.getElementById("fileList").textContent="Selecione um projeto.";
 return;
 }
 
-lista.innerHTML="";
+const listaArquivos=document.getElementById("fileList");
+listaArquivos.textContent="Carregando arquivos...";
+document.getElementById("caminhoAtual").textContent="Pasta: /"+pastaAtual;
 
-arquivosEnviados.forEach(item=>{
-const div=document.createElement("div");
-div.className="bot";
+try{
+const url="/api/files?project="+encodeURIComponent(projetoAtual)+
+"&path="+encodeURIComponent(pastaAtual);
 
-const nome=document.createElement("strong");
-nome.textContent=item.name;
+const resposta=await fetch(url,{credentials:"include"});
+const dados=await resposta.json();
 
-const data=document.createElement("p");
-data.className="muted";
-data.textContent="Enviado em: "+item.date;
+if(!resposta.ok)throw new Error(dados.error||"Erro ao carregar arquivos.");
 
-const estado=document.createElement("p");
-estado.className="muted";
-estado.textContent="Arquivo recebido pelo servidor. Execução ainda não configurada.";
+listaArquivos.innerHTML="";
 
-div.append(nome,data,estado);
-lista.appendChild(div);
-});
+if(pastaAtual){
+const voltar=document.createElement("div");
+voltar.className="file-item";
+voltar.textContent="⬅ Voltar";
+voltar.onclick=()=>{
+pastaAtual=pastaAtual.split("/").slice(0,-1).join("/");
+carregarArquivos();
+};
+listaArquivos.appendChild(voltar);
 }
+
+if(!dados.files.length){
+const vazio=document.createElement("p");
+vazio.className="muted";
+vazio.textContent="Esta pasta está vazia.";
+listaArquivos.appendChild(vazio);
+}
+
+dados.files.forEach(item=>{
+const div=document.createElement("div");
+div.className="file-item";
+
+const nome=document.createElement("span");
+nome.className="file-name";
+nome.textContent=(item.type==="folder"?"📁 ":"📄 ")+item.name;
+
+const acao=document.createElement("span");
+acao.className="muted";
+acao.textContent=item.type==="folder"?"Abrir":"Editar";
+
+div.append(nome,acao);
+
+div.onclick=()=>{
+const caminho=pastaAtual?pastaAtual+"/"+item.name:item.name;
+
+if(item.type==="folder"){
+pastaAtual=caminho;
+document.getElementById("editorCard").style.display="none";
+carregarArquivos();
+}else{
+abrirArquivo(caminho);
+}
+};
+
+listaArquivos.appendChild(div);
+});
+
+}catch(erro){
+listaArquivos.textContent=erro.message;
+}
+}
+
+async function abrirArquivo(caminho){
+try{
+const url="/api/files/read?project="+encodeURIComponent(projetoAtual)+
+"&path="+encodeURIComponent(caminho);
+
+const resposta=await fetch(url,{credentials:"include"});
+const dados=await resposta.json();
+
+if(!resposta.ok)throw new Error(dados.error||"Erro ao abrir arquivo.");
+
+arquivoAtual=caminho;
+document.getElementById("editorTitle").textContent="Editando: "+caminho;
+document.getElementById("editor").value=dados.content;
+document.getElementById("editorMessage").textContent="";
+document.getElementById("editorCard").style.display="block";
+
+registrar("Arquivo aberto: "+caminho);
+}catch(erro){
+alert(erro.message);
+}
+}
+
+async function criarArquivo(){
+if(!projetoAtual)return alert("Selecione um projeto primeiro.");
+
+const nome=prompt("Digite o nome do arquivo. Exemplo: index.js");
+if(!nome)return;
+
+try{
+const resposta=await fetch("/api/files/save",{
+method:"POST",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+project:projetoAtual,
+path:pastaAtual?pastaAtual+"/"+nome:nome,
+content:""
+})
+});
+
+const dados=await resposta.json();
+if(!resposta.ok)throw new Error(dados.error||"Não foi possível criar.");
+
+registrar("Arquivo criado: "+nome);
+carregarArquivos();
+}catch(erro){alert(erro.message);}
+}
+
+async function criarPasta(){
+if(!projetoAtual)return alert("Selecione um projeto primeiro.");
+
+const nome=prompt("Digite o nome da pasta:");
+if(!nome)return;
+
+try{
+const resposta=await fetch("/api/files/mkdir",{
+method:"POST",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+project:projetoAtual,
+path:pastaAtual?pastaAtual+"/"+nome:nome
+})
+});
+
+const dados=await resposta.json();
+if(!resposta.ok)throw new Error(dados.error||"Não foi possível criar a pasta.");
+
+registrar("Pasta criada: "+nome);
+carregarArquivos();
+}catch(erro){alert(erro.message);}
+}
+
+document.getElementById("saveFile").addEventListener("click",async()=>{
+if(!arquivoAtual)return;
+
+const botao=document.getElementById("saveFile");
+const aviso=document.getElementById("editorMessage");
+botao.disabled=true;
+aviso.textContent="Salvando...";
+
+try{
+const resposta=await fetch("/api/files/save",{
+method:"POST",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+project:projetoAtual,
+path:arquivoAtual,
+content:document.getElementById("editor").value
+})
+});
+
+const dados=await resposta.json();
+if(!resposta.ok)throw new Error(dados.error||"Erro ao salvar.");
+
+aviso.textContent="Arquivo salvo com sucesso!";
+registrar("Arquivo salvo: "+arquivoAtual);
+}catch(erro){
+aviso.textContent=erro.message;
+}finally{
+botao.disabled=false;
+}
+});
+
+document.getElementById("deleteFile").addEventListener("click",async()=>{
+if(!arquivoAtual)return;
+if(!confirm("Tem certeza que deseja excluir este arquivo?"))return;
+
+try{
+const resposta=await fetch("/api/files/delete",{
+method:"DELETE",
+credentials:"include",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+project:projetoAtual,
+path:arquivoAtual
+})
+});
+
+const dados=await resposta.json();
+if(!resposta.ok)throw new Error(dados.error||"Erro ao excluir.");
+
+registrar("Arquivo excluído: "+arquivoAtual);
+arquivoAtual="";
+document.getElementById("editorCard").style.display="none";
+carregarArquivos();
+}catch(erro){alert(erro.message);}
+});
 
 document.getElementById("logout").addEventListener("click",async()=>{
 try{
-await fetch("/auth/logout",{
-method:"POST",
-credentials:"include"
-});
+await fetch("/auth/logout",{method:"POST",credentials:"include"});
 }catch(e){}
-
 location.href="/";
 });
 
