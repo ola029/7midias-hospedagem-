@@ -1,3 +1,4 @@
+
 {
   "name": "7midias-host",
   "version": "1.0.0",
@@ -9,6 +10,7 @@
   "dependencies": {
     "express": "^4.21.2",
     "express-session": "^1.18.1",
-    "dotenv": "^16.4.7"
+    "dotenv": "^16.4.7",
+    "multer": "^2.0.2"
   }
 }
