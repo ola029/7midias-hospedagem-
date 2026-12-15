@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>7MIDIAS HOST | Hospedagem de Bots</title>
+
   <style>
     * {
       margin: 0;
@@ -64,13 +65,27 @@
 
     .btn {
       display: inline-block;
-      margin-top: 30px;
+      margin: 15px 8px 0;
       background: #ed2525;
       color: white;
       padding: 15px 28px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+    }
+
+    .btn-discord {
+      background: #5865F2;
+    }
+
+    .btn-discord:hover {
+      background: #4752c4;
     }
 
     .features {
@@ -112,12 +127,25 @@
       color: #777;
       border-top: 1px solid #252525;
     }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 7px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
   <header>
     <div class="logo">7MIDIAS HOST</div>
+
     <nav>
       <a href="#inicio">Início</a>
       <a href="#recursos">Recursos</a>
@@ -126,39 +154,61 @@
   </header>
 
   <section class="hero" id="inicio">
+
     <h1>Sua hospedagem <span>começa aqui.</span></h1>
+
     <p>
       Gerencie seus bots de Discord em uma plataforma
       moderna, simples e feita para você.
     </p>
-    <a href="#planos" class="btn">Conhecer planos</a>
+
+    <div>
+      <a href="#planos" class="btn">
+        Conhecer planos
+      </a>
+
+      <a href="/auth/discord" class="btn btn-discord">
+        Entrar com Discord
+      </a>
+    </div>
+
   </section>
 
   <section class="features" id="recursos">
+
     <h2>Nossos recursos</h2>
+
     <div class="cards">
+
       <div class="card">
         <h3>Hospedagem</h3>
         <p>Gerencie seus projetos em um só lugar.</p>
       </div>
+
       <div class="card">
         <h3>Console</h3>
         <p>Acompanhe os registros e logs dos seus bots.</p>
       </div>
+
       <div class="card">
         <h3>Controle</h3>
         <p>Tenha ferramentas para gerenciar seus bots.</p>
       </div>
+
     </div>
   </section>
 
   <section class="features" id="planos">
+
     <h2>Nossos planos</h2>
+
     <div class="cards">
+
       <div class="card">
         <h3>Gratuito</h3>
         <p>Conheça nossa plataforma e comece seu projeto.</p>
       </div>
+
     </div>
   </section>
 
