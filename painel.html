@@ -4,49 +4,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Painel | 7MIDIAS HOST</title>
+<title>7MIDIAS HOST | Painel</title>
+
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#090909;color:white;padding:25px}
-header{color:#ff2929;font-size:25px;font-weight:bold}
-main{max-width:800px;margin:50px auto}
-.card{background:#171717;border:1px solid #333;padding:25px;border-radius:12px}
-button{background:#ed2525;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold}
-.muted{color:#aaa}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#090909;color:white}
+header{height:65px;background:#111;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{font-size:21px;font-weight:bold;color:#ff2929}
+button{border:0;border-radius:7px;padding:11px 16px;background:#e52222;color:white;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#292929}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:210px;background:#111;padding:20px 12px;border-right:1px solid #292929}
+nav button{width:100%;text-align:left;background:transparent;color:#bbb;margin-bottom:8px}
+nav button.active,nav button:hover{background:#292929;color:white}
+main{padding:25px;width:100%;max-width:1100px;margin:auto}
+h1{font-size:26px}
+.muted{color:#999}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
+.card{background:#151515;border:1px solid #303030;border-radius:12px;padding:20px;margin-bottom:18px}
+.stat{font-size:25px;font-weight:bold;margin-top:10px}
+.section{display:none}
+.section.active{display:block}
+input[type=file]{display:none}
+.upload{display:inline-block;background:#e52222;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:15px;display:none}
+#bar{height:100%;width:0;background:#e52222;transition:width .2s}
+.bot{background:#202020;padding:15px;border-radius:9px;margin-top:12px;overflow-wrap:anywhere}
+#console{background:#050505;color:#60e88c;padding:15px;border-radius:8px;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#message{overflow-wrap:anywhere}
+@media(max-width:650px){
+.layout{display:block}
+nav{width:100%;display:flex;overflow-x:auto;padding:10px}
+nav button{min-width:100px;text-align:center}
+main{padding:15px}
+}
 </style>
 </head>
+
 <body>
-<header>7MIDIAS HOST</header>
+
+<header>
+<div class="logo">7MIDIAS HOST</div>
+<button class="secondary" id="logout">Sair</button>
+</header>
+
+<div class="layout">
+
+<nav>
+<button class="active" data-page="inicio">Início</button>
+<button data-page="hospedagens">Hospedagens</button>
+<button data-page="upload">Enviar bot</button>
+<button data-page="console">Console</button>
+<button data-page="conta">Minha conta</button>
+</nav>
+
 <main>
+
+<section class="section active" id="inicio">
+<h1>Dashboard</h1>
+<p class="muted">Bem-vindo à sua hospedagem!</p>
+
+<div class="grid">
 <div class="card">
-<h1>Meu painel</h1>
-<p id="status" class="muted">Verificando login...</p>
-<div id="profile"></div>
-<button id="logout" hidden>Sair da conta</button>
+<div class="muted">Hospedagens enviadas</div>
+<div class="stat" id="total">0</div>
 </div>
+
+<div class="card">
+<div class="muted">Limite de upload</div>
+<div class="stat">250 MB</div>
+</div>
+
+<div class="card">
+<div class="muted">Plano atual</div>
+<div class="stat">Gratuito</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Comece agora</h2>
+<p class="muted">Envie seu primeiro arquivo ZIP para a 7MIDIAS HOST.</p>
+<button onclick="pagina('upload')">Enviar meu bot</button>
+</div>
+</section>
+
+<section class="section" id="hospedagens">
+<h1>Minhas hospedagens</h1>
+<p class="muted">Arquivos enviados nesta sessão do painel.</p>
+<div id="lista">
+<p class="muted">Nenhum arquivo enviado ainda.</p>
+</div>
+</section>
+
+<section class="section" id="upload">
+<h1>Enviar bot</h1>
+
+<div class="card">
+<h2>Upload de arquivo</h2>
+<p class="muted">Selecione um arquivo ZIP de até 250 MB.</p>
+
+<label class="upload" for="arquivo">Selecionar arquivo ZIP</label>
+<input type="file" id="arquivo" accept=".zip,application/zip">
+
+<p id="fileName" class="muted">Nenhum arquivo selecionado.</p>
+
+<button id="send" disabled>Enviar arquivo</button>
+
+<div class="progress" id="progress">
+<div id="bar"></div>
+</div>
+
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h3>Requisitos</h3>
+<p class="muted">• Arquivo no formato ZIP</p>
+<p class="muted">• Tamanho máximo configurado: 250 MB</p>
+<p class="muted">• O envio depende dos limites da hospedagem do servidor.</p>
+</div>
+</section>
+
+<section class="section" id="console">
+<h1>Console</h1>
+<div class="card">
+<p class="muted">Registro de atividades do painel.</p>
+<div id="logs">[7MIDIAS HOST] Painel iniciado.</div>
+</div>
+</section>
+
+<section class="section" id="conta">
+<h1>Minha conta</h1>
+<div class="card">
+<h2 id="username">Carregando...</h2>
+<p class="muted">Conta conectada pelo Discord.</p>
+<p id="userId"></p>
+</div>
+</section>
+
 </main>
+</div>
+
 <script>
-async function carregar(){
-  try{
-    const resposta=await fetch("/api/me");
-    if(!resposta.ok){
-      location.href="/";
-      return;
-    }
-    const dados=await resposta.json();
-    document.getElementById("status").textContent="Login realizado!";
-    document.getElementById("profile").textContent=
-      "Bem-vindo, "+(dados.user.global_name || dados.user.username)+"!";
-    document.getElementById("logout").hidden=false;
-  }catch(e){
-    document.getElementById("status").textContent="Erro ao conectar.";
-  }
+const LIMITE = 250 * 1024 * 1024;
+
+const arquivo = document.getElementById("arquivo");
+const send = document.getElementById("send");
+const message = document.getElementById("message");
+const fileName = document.getElementById("fileName");
+const progress = document.getElementById("progress");
+const bar = document.getElementById("bar");
+const lista = document.getElementById("lista");
+const logs = document.getElementById("logs");
+
+let arquivosEnviados = [];
+
+function registrar(texto){
+const hora = new Date().toLocaleTimeString();
+logs.textContent += "\n[" + hora + "] " + texto;
 }
-document.getElementById("logout").onclick=async()=>{
-  await fetch("/auth/logout",{method:"POST"});
-  location.href="/";
+
+function pagina(nome){
+document.querySelectorAll(".section").forEach(s=>{
+s.classList.remove("active");
+});
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
+document.getElementById(nome).classList.add("active");
+
+const botao = document.querySelector('[data-page="'+nome+'"]');
+if(botao)botao.classList.add("active");
+}
+
+document.querySelectorAll("nav button").forEach(botao=>{
+botao.addEventListener("click",()=>{
+pagina(botao.dataset.page);
+});
+});
+
+async function carregarConta(){
+try{
+const resposta = await fetch("/api/me",{credentials:"include"});
+
+if(!resposta.ok){
+location.href="/";
+return;
+}
+
+const dados = await resposta.json();
+const usuario = dados.user;
+
+document.getElementById("username").textContent =
+usuario.global_name || usuario.username || "Usuário Discord";
+
+document.getElementById("userId").textContent =
+"ID Discord: " + (usuario.id || "Não disponível");
+
+registrar("Login verificado com sucesso.");
+
+}catch(erro){
+document.getElementById("username").textContent="Erro ao conectar";
+registrar("Não foi possível verificar a conta.");
+}
+}
+
+arquivo.addEventListener("change",()=>{
+const file = arquivo.files[0];
+
+send.disabled = true;
+message.textContent = "";
+
+if(!file){
+fileName.textContent="Nenhum arquivo selecionado.";
+return;
+}
+
+fileName.textContent=file.name;
+
+if(!file.name.toLowerCase().endsWith(".zip")){
+message.textContent="Selecione somente arquivos ZIP.";
+return;
+}
+
+if(file.size>LIMITE){
+message.textContent="O arquivo ultrapassa o limite de 250 MB.";
+return;
+}
+
+send.disabled=false;
+message.textContent="Arquivo pronto para envio.";
+});
+
+send.addEventListener("click",()=>{
+const file=arquivo.files[0];
+if(!file)return;
+
+const formData=new FormData();
+formData.append("arquivo",file);
+
+const xhr=new XMLHttpRequest();
+
+send.disabled=true;
+progress.style.display="block";
+bar.style.width="0%";
+message.textContent="Iniciando envio...";
+
+xhr.open("POST","/api/upload");
+xhr.withCredentials=true;
+
+xhr.upload.onprogress=(event)=>{
+if(event.lengthComputable){
+const porcentagem=Math.round(event.loaded/event.total*100);
+bar.style.width=porcentagem+"%";
+message.textContent="Enviando: "+porcentagem+"%";
+}
 };
-carregar();
+
+xhr.onload=()=>{
+let resposta={};
+
+try{
+resposta=JSON.parse(xhr.responseText);
+}catch(e){}
+
+if(xhr.status>=200 && xhr.status<300 && resposta.success){
+message.textContent="✓ "+resposta.message;
+registrar("Arquivo recebido: "+file.name);
+
+arquivosEnviados.push({
+name:file.name,
+date:new Date().toLocaleString("pt-BR"),
+filename:resposta.filename
+});
+
+atualizarLista();
+arquivo.value="";
+fileName.textContent="Nenhum arquivo selecionado.";
+}else{
+message.textContent=resposta.error || "Erro no envio. Verifique o servidor.";
+registrar("Falha no envio de arquivo.");
+}
+
+send.disabled=true;
+};
+
+xhr.onerror=()=>{
+message.textContent="Erro de conexão com o servidor.";
+send.disabled=false;
+registrar("Erro de conexão.");
+};
+
+xhr.send(formData);
+});
+
+function atualizarLista(){
+document.getElementById("total").textContent=arquivosEnviados.length;
+
+if(arquivosEnviados.length===0){
+lista.innerHTML='<p class="muted">Nenhum arquivo enviado ainda.</p>';
+return;
+}
+
+lista.innerHTML="";
+
+arquivosEnviados.forEach(item=>{
+const div=document.createElement("div");
+div.className="bot";
+
+const nome=document.createElement("strong");
+nome.textContent=item.name;
+
+const data=document.createElement("p");
+data.className="muted";
+data.textContent="Enviado em: "+item.date;
+
+const estado=document.createElement("p");
+estado.className="muted";
+estado.textContent="Arquivo recebido pelo servidor. Execução ainda não configurada.";
+
+div.append(nome,data,estado);
+lista.appendChild(div);
+});
+}
+
+document.getElementById("logout").addEventListener("click",async()=>{
+try{
+await fetch("/auth/logout",{
+method:"POST",
+credentials:"include"
+});
+}catch(e){}
+
+location.href="/";
+});
+
+carregarConta();
 </script>
+
 </body>
 </html>
