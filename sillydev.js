@@ -1,6 +1,5 @@
 
 const express = require("express");
-
 const router = express.Router();
 
 const API = "https://sillydev.co.uk/panel/api/client";
@@ -33,13 +32,13 @@ async function apiSillyDev(endpoint, options = {}) {
     signal: AbortSignal.timeout(15000)
   });
 
-  const texto = await response.text();
+  const text = await response.text();
   let data = {};
 
   try {
-    data = texto ? JSON.parse(texto) : {};
+    data = text ? JSON.parse(text) : {};
   } catch {
-    data = { message: texto };
+    data = { message: text };
   }
 
   if (!response.ok) {
@@ -63,7 +62,7 @@ function servidor() {
   return id;
 }
 
-// Consultar status, CPU e memória
+// STATUS
 router.get("/api/host/status", verificarDono, async (req, res) => {
   try {
     const data = await apiSillyDev(
@@ -75,43 +74,53 @@ router.get("/api/host/status", verificarDono, async (req, res) => {
       server: data.attributes
     });
   } catch (error) {
-    res.status(502).json({
-      success: false,
-      error: error.message
-    });
+    res.status(502).json({ error: error.message });
   }
 });
 
-// Iniciar, parar ou reiniciar
+// LIGAR / DESLIGAR / REINICIAR
 router.post("/api/host/power", verificarDono, async (req, res) => {
   try {
     const { action } = req.body;
 
     if (!["start", "stop", "restart"].includes(action)) {
-      return res.status(400).json({
-        error: "Ação inválida."
-      });
+      return res.status(400).json({ error: "Ação inválida." });
     }
 
-    await apiSillyDev(
-      `/servers/${servidor()}/power`,
-      {
-        method: "POST",
-        body: JSON.stringify({ signal: action })
-      }
-    );
+    await apiSillyDev(`/servers/${servidor()}/power`, {
+      method: "POST",
+      body: JSON.stringify({ signal: action })
+    });
 
     res.json({
       success: true,
       message: "Comando enviado: " + action
     });
   } catch (error) {
-    res.status(502).json({
-      success: false,
-      error: error.message
-    });
+    res.status(502).json({ error: error.message });
   }
 });
 
+// LISTAR ARQUIVOS NA SILLY
+router.get("/api/host/files", verificarDono, async (req, res) => {
+  try {
+    const directory = encodeURIComponent(req.query.directory || "/");
+
+    const data = await apiSillyDev(
+      `/servers/${servidor()}/files/list?directory=${directory}`
+    );
+
+    res.json({ success: true, files: data.data || [] });
+  } catch (error) {
+    res.status(502).json({ error: error.message });
+  }
+});
+
+// CONSOLE: mantém a rota protegida e informa a limitação
+router.get("/api/host/console", verificarDono, async (req, res) => {
+  res.status(501).json({
+    error: "O console precisa da conexão WebSocket da hospedagem."
+  });
+});
+
 module.exports = router;
-      
