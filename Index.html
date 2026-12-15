@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7MIDIAS HOST | Hospedagem de Bots</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #090909;
+      color: white;
+    }
+
+    header {
+      padding: 24px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #252525;
+    }
+
+    .logo {
+      color: #ff2929;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(35px, 7vw, 65px);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #ff2929;
+    }
+
+    .hero p {
+      color: #aaa;
+      max-width: 550px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      background: #ed2525;
+      color: white;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .features {
+      padding: 60px 8%;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid #292929;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      color: #ff2929;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      border-top: 1px solid #252525;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">7MIDIAS HOST</div>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#planos">Planos</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="inicio">
+    <h1>Sua hospedagem <span>começa aqui.</span></h1>
+    <p>
+      Gerencie seus bots de Discord em uma plataforma
+      moderna, simples e feita para você.
+    </p>
+    <a href="#planos" class="btn">Conhecer planos</a>
+  </section>
+
+  <section class="features" id="recursos">
+    <h2>Nossos recursos</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Hospedagem</h3>
+        <p>Gerencie seus projetos em um só lugar.</p>
+      </div>
+      <div class="card">
+        <h3>Console</h3>
+        <p>Acompanhe os registros e logs dos seus bots.</p>
+      </div>
+      <div class="card">
+        <h3>Controle</h3>
+        <p>Tenha ferramentas para gerenciar seus bots.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="planos">
+    <h2>Nossos planos</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Gratuito</h3>
+        <p>Conheça nossa plataforma e comece seu projeto.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 7MIDIAS HOST - Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
