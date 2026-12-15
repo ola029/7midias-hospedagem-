@@ -22,7 +22,7 @@ app.use(session({
 }));
 
 // Sistema de upload
-app.use(require("./uploads"));
+app.use(require("./upload"));
 
 const CLIENT_ID = process.env.DISCORD_CLIENT_ID;
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET;
@@ -53,7 +53,9 @@ app.get("/auth/discord", (req, res) => {
     state
   });
 
-  res.redirect("https://discord.com/oauth2/authorize?" + params.toString());
+  res.redirect(
+    "https://discord.com/oauth2/authorize?" + params.toString()
+  );
 });
 
 app.get("/auth/discord/callback", async (req, res) => {
@@ -114,7 +116,10 @@ app.get("/auth/discord/callback", async (req, res) => {
     };
 
     req.session.save((err) => {
-      if (err) return res.status(500).send("Erro ao salvar sessão.");
+      if (err) {
+        return res.status(500).send("Erro ao salvar sessão.");
+      }
+
       res.redirect("/painel.html");
     });
 
