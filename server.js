@@ -1,3 +1,4 @@
+
 const express = require("express");
 const session = require("express-session");
 const crypto = require("crypto");
@@ -20,6 +21,9 @@ app.use(session({
     maxAge: 24 * 60 * 60 * 1000
   }
 }));
+
+// Integração com a Silly Development
+app.use(require("./sillydev"));
 
 // Sistema de upload
 app.use(require("./upload"));
