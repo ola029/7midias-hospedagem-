@@ -1,175 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090b">
 <title>7MIDIAS HOST | Painel</title>
-
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#090909;color:white}
-header{height:65px;background:#111;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
-.logo{font-size:21px;font-weight:bold;color:#ff2929}
-button{border:0;border-radius:7px;padding:11px 16px;background:#e52222;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#292929}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-nav{width:210px;background:#111;padding:20px 12px;border-right:1px solid #292929}
-nav button{width:100%;text-align:left;background:transparent;color:#bbb;margin-bottom:8px}
-nav button.active,nav button:hover{background:#292929;color:white}
-main{padding:25px;width:100%;max-width:1100px;margin:auto}
-h1{font-size:26px}
-.muted{color:#999}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin:20px 0}
-.card{background:#151515;border:1px solid #303030;border-radius:12px;padding:20px;margin-bottom:18px}
-.stat{font-size:25px;font-weight:bold;margin-top:10px}
-.section{display:none}
+:root{
+  --bg:#09090b;--surface:#111114;--surface-2:#17171c;--surface-3:#202027;
+  --line:#292930;--text:#f5f5f7;--muted:#92929e;--red:#ef3434;--red-2:#b91f2a;
+  --green:#45d483;--yellow:#f5bd4f;--radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(180,25,38,.16),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{border:0;cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:rgba(15,15,18,.94);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px}
+.brand-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#ff5555,#a90f20);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 24px #e5222233}
+.brand-name{font-weight:850;letter-spacing:.3px;font-size:16px}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1.4px}
+.nav-label{font-size:10px;color:#666672;font-weight:800;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}
+nav{display:grid;gap:6px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:11px;background:transparent;color:#a5a5af;text-align:left;font-weight:650;transition:.18s}
+nav button .nav-icon{width:22px;text-align:center;font-size:16px}
+nav button:hover{background:#1b1b21;color:white}
+nav button.active{background:linear-gradient(90deg,#3a171b,#211316);color:#fff;border:1px solid #58252b}
+.nav-bottom{margin-top:auto}
+.account-mini{display:flex;align-items:center;gap:10px;background:#19191f;border:1px solid var(--line);padding:12px;border-radius:13px;min-width:0}
+.avatar{width:34px;height:34px;border-radius:50%;background:#34343d;display:grid;place-items:center;color:#fff;font-weight:800;flex-shrink:0}
+.account-mini strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-mini small{color:var(--muted);font-size:11px}
+.main-area{min-width:0}
+.topbar{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,4vw,48px);background:#0c0c0fbb;backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.breadcrumb strong{color:#fff}
+.top-actions{display:flex;align-items:center;gap:10px}
+.plan-chip{font-size:11px;font-weight:800;color:#ffb2b2;background:#32171b;border:1px solid #542329;padding:7px 10px;border-radius:30px}
+.btn{padding:10px 15px;border-radius:10px;background:linear-gradient(135deg,var(--red),var(--red-2));color:white;font-weight:750;font-size:13px;box-shadow:0 7px 20px #e5222224;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.secondary{background:#222229;color:#e7e7eb;box-shadow:none;border:1px solid #34343c}
+.btn.ghost{background:transparent;color:#b5b5bf;box-shadow:none}
+.content{max-width:1400px;margin:0 auto;padding:34px clamp(18px,4vw,48px) 60px}
+.section{display:none;animation:appear .2s ease}
 .section.active{display:block}
+@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:26px}
+.eyebrow{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f06b6b;font-weight:850;margin-bottom:9px}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:0 0 8px}
+h2{font-size:17px;margin:0 0 8px;letter-spacing:-.2px}
+.subtitle,.muted{color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.card{background:linear-gradient(145deg,#17171c,#111114);border:1px solid var(--line);border-radius:var(--radius);padding:21px;min-width:0;box-shadow:0 12px 35px #00000018}
+.stat-card{position:relative;overflow:hidden}
+.stat-card:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;background:#e52b2b0d;right:-35px;top:-35px}
+.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:650}
+.stat-icon{width:34px;height:34px;border-radius:11px;background:#2c191d;display:grid;place-items:center;font-size:16px}
+.stat{font-size:30px;font-weight:850;letter-spacing:-1px;margin-top:15px}
+.stat-note{font-size:11px;color:#858590;margin-top:5px}
+.welcome{background:linear-gradient(110deg,#301317,#171216 62%,#17171c);border-color:#54252b;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative}
+.welcome:after{content:"7";font-size:180px;font-weight:950;line-height:1;color:#ffffff08;position:absolute;right:40px;top:-34px}
+.welcome-copy{position:relative;z-index:1;max-width:560px}
+.welcome h2{font-size:22px;margin-bottom:8px}
+.welcome .btn{margin-top:18px}
+.welcome-symbol{font-size:48px;opacity:.85;position:relative;z-index:1;margin-right:24px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 13px}
+.section-title h2{margin:0}
+.project-list{display:grid;gap:12px}
+.project-card{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#151519;border:1px solid var(--line);padding:16px;border-radius:14px}
+.project-left{display:flex;align-items:center;gap:13px;min-width:0}
+.project-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#2b191d;font-size:19px;flex-shrink:0}
+.project-info{min-width:0}
+.project-info strong{display:block;overflow-wrap:anywhere;font-size:14px}
+.project-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:6px;color:#f3c86d;background:#302719;border:1px solid #574321;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:800}
+.status:before{content:"";width:6px;height:6px;background:#e8b34f;border-radius:50%}
+.upload-box{border:1px dashed #5a3439;background:#171316;border-radius:16px;padding:30px;text-align:center}
+.upload-symbol{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;background:#32191e;display:grid;place-items:center;font-size:25px}
+.upload-label{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;background:#e52222;color:#fff;padding:12px 17px;border-radius:10px;font-weight:800;font-size:13px;cursor:pointer}
 input[type=file]{display:none}
-.upload{display:inline-block;background:#e52222;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
-.progress{height:12px;background:#333;border-radius:20px;overflow:hidden;margin-top:15px;display:none}
-#bar{height:100%;width:0;background:#e52222;transition:width .2s}
-.bot,.file-item{background:#202020;padding:14px;border-radius:9px;margin-top:10px;overflow-wrap:anywhere}
-.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
-.file-item:hover{background:#303030}
-.file-name{overflow-wrap:anywhere}
-#editor{width:100%;min-height:300px;background:#080808;color:#eee;border:1px solid #444;border-radius:8px;padding:14px;font-family:monospace;font-size:14px;resize:vertical}
-select,input[type=text]{width:100%;padding:12px;background:#080808;color:white;border:1px solid #444;border-radius:7px;margin:8px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-#message{overflow-wrap:anywhere}
-#logs{background:#050505;color:#60e88c;padding:15px;border-radius:8px;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
-@media(max-width:650px){
-.layout{display:block}
-nav{width:100%;display:flex;overflow-x:auto;padding:10px}
-nav button{min-width:100px;text-align:center}
-main{padding:15px}
+.progress{height:9px;background:#303038;border-radius:20px;overflow:hidden;margin-top:17px;display:none}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#e52222,#ff6b6b);transition:width .2s}
+.form-select,.text-input{width:100%;padding:12px 13px;background:#0c0c0f;color:#eee;border:1px solid #373740;border-radius:10px;margin:8px 0 12px;outline:none}
+.form-select:focus,.text-input:focus,#editor:focus{border-color:#a83b43}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.file-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1b1b21;border:1px solid #2c2c34;padding:13px 14px;border-radius:10px;margin-top:8px;cursor:pointer;transition:.15s}
+.file-item:hover{background:#25252d;border-color:#45454f}
+.file-name{overflow-wrap:anywhere;font-size:13px}
+#editor{width:100%;min-height:310px;background:#09090c;color:#e8e8ec;border:1px solid #373740;border-radius:11px;padding:15px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.6;resize:vertical;outline:none}
+#logs{background:#08080a;color:#7fe0a0;padding:17px;border:1px solid #292930;border-radius:12px;min-height:180px;max-height:430px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,monospace}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #34343b;border-radius:12px;font-size:13px}
+.account-detail{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:16px}
+.account-detail .avatar{width:64px;height:64px;font-size:22px}
+.toast{position:fixed;right:20px;bottom:20px;background:#202027;border:1px solid #42424b;color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 12px 35px #0008;z-index:20;max-width:min(380px,calc(100vw - 40px));font-size:13px;display:none}
+#message,#editorMessage{font-size:12px;margin-top:12px;overflow-wrap:anywhere}
+.mobile-brand{display:none}
+@media(max-width:900px){.app{grid-template-columns:210px minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .app{display:block}.sidebar{height:auto;position:relative;padding:13px 14px 10px;border-right:0;border-bottom:1px solid var(--line);gap:12px}
+ .brand{padding:0 4px}.brand-mark{width:34px;height:34px}.brand-name{font-size:14px}
+ .nav-label,.nav-bottom{display:none}nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}
+ nav button{width:auto;min-width:max-content;padding:10px 11px;font-size:12px;gap:7px}
+ nav button .nav-icon{font-size:14px}
+ .topbar{height:56px;padding:0 16px}.content{padding:24px 15px 45px}
+ .grid{grid-template-columns:1fr;gap:10px}.stat{font-size:26px}
+ .page-head{align-items:flex-start;flex-direction:column}
+ .welcome{align-items:flex-start}.welcome-symbol{display:none}
+ .project-card{align-items:flex-start;flex-direction:column}.project-actions{width:100%}.project-actions button{flex:1}
+ .card{padding:17px}
 }
 </style>
 </head>
-
 <body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">7</div>
+      <div><div class="brand-name">7MIDIAS HOST</div><div class="brand-sub">PAINEL DE CONTROLE</div></div>
+    </div>
 
-<header>
-<div class="logo">7MIDIAS HOST</div>
-<button class="secondary" id="logout">Sair</button>
-</header>
+    <div>
+      <div class="nav-label">MENU PRINCIPAL</div>
+      <nav>
+        <button class="active" data-page="inicio"><span class="nav-icon">▦</span>Visão geral</button>
+        <button data-page="hospedagens"><span class="nav-icon">◈</span>Hospedagens</button>
+        <button data-page="upload"><span class="nav-icon">↑</span>Enviar projeto</button>
+        <button data-page="arquivos"><span class="nav-icon">▤</span>Arquivos</button>
+        <button data-page="console"><span class="nav-icon">⌘</span>Console</button>
+        <button data-page="conta"><span class="nav-icon">◎</span>Minha conta</button>
+      </nav>
+    </div>
 
-<div class="layout">
-<nav>
-<button class="active" data-page="inicio">Início</button>
-<button data-page="hospedagens">Hospedagens</button>
-<button data-page="upload">Enviar bot</button>
-<button data-page="arquivos">Arquivos</button>
-<button data-page="console">Console</button>
-<button data-page="conta">Minha conta</button>
-</nav>
+    <div class="nav-bottom">
+      <div class="nav-label">SUA CONTA</div>
+      <div class="account-mini">
+        <div class="avatar" id="sideAvatar">7</div>
+        <div style="min-width:0"><strong id="sideUsername">Carregando...</strong><small>Plano gratuito</small></div>
+      </div>
+    </div>
+  </aside>
 
-<main>
+  <div class="main-area">
+    <header class="topbar">
+      <div class="breadcrumb">7MIDIAS HOST <span style="color:#555"> / </span><strong id="currentPage">Visão geral</strong></div>
+      <div class="top-actions"><span class="plan-chip">PLANO GRATUITO</span><button class="btn secondary" id="logout">Sair</button></div>
+    </header>
 
-<section class="section active" id="inicio">
-<h1>Dashboard</h1>
-<p class="muted">Bem-vindo à sua hospedagem!</p>
+    <main class="content">
+      <section class="section active" id="inicio">
+        <div class="page-head">
+          <div><div class="eyebrow">CENTRAL DE CONTROLE</div><h1>Visão geral</h1><p class="subtitle">Acompanhe seus projetos e gerencie sua hospedagem.</p></div>
+        </div>
+        <div class="grid">
+          <div class="card stat-card"><div class="stat-top">Projetos enviados <span class="stat-icon">◈</span></div><div class="stat" id="total">0</div><div class="stat-note">Projetos registrados neste navegador</div></div>
+          <div class="card stat-card"><div class="stat-top">Limite por envio <span class="stat-icon">⇧</span></div><div class="stat">250 MB</div><div class="stat-note">Tamanho máximo de cada arquivo ZIP</div></div>
+          <div class="card stat-card"><div class="stat-top">Seu plano <span class="stat-icon">✦</span></div><div class="stat">Gratuito</div><div class="stat-note">Sem cobrança</div></div>
+        </div>
+        <div class="card welcome">
+          <div class="welcome-copy"><div class="eyebrow">BEM-VINDO À 7MIDIAS</div><h2>Sua central de hospedagem, em um só lugar.</h2><p class="subtitle">Envie seus projetos, organize arquivos e acompanhe as atividades do painel.</p><button class="btn" onclick="pagina('upload')">＋ Enviar novo projeto</button></div>
+          <div class="welcome-symbol">⌁</div>
+        </div>
+        <div class="section-title"><h2>Projetos recentes</h2><button class="btn ghost" onclick="pagina('hospedagens')">Ver todos →</button></div>
+        <div id="recentProjects" class="project-list"><div class="empty">Seus projetos aparecerão aqui.</div></div>
+      </section>
 
-<div class="grid">
-<div class="card">
-<div class="muted">Projetos enviados</div>
-<div class="stat" id="total">0</div>
+      <section class="section" id="hospedagens">
+        <div class="page-head"><div><div class="eyebrow">SEUS PROJETOS</div><h1>Hospedagens</h1><p class="subtitle">Visualize e organize os projetos que você enviou.</p></div><button class="btn" onclick="pagina('upload')">＋ Novo projeto</button></div>
+        <div id="lista" class="project-list"><div class="empty">Nenhum projeto enviado ainda.</div></div>
+      </section>
+
+      <section class="section" id="upload">
+        <div class="page-head"><div><div class="eyebrow">ADICIONAR PROJETO</div><h1>Enviar projeto</h1><p class="subtitle">Envie os arquivos do seu bot em um pacote ZIP.</p></div></div>
+        <div class="card">
+          <div class="upload-box">
+            <div class="upload-symbol">⇧</div><h2>Faça upload do seu projeto</h2>
+            <p class="muted">Selecione um arquivo ZIP com até 250 MB.</p>
+            <label class="upload-label" for="arquivo">Selecionar arquivo ZIP</label>
+            <input type="file" id="arquivo" accept=".zip,application/zip">
+            <p id="fileName" class="muted" style="margin-top:14px">Nenhum arquivo selecionado.</p>
+          </div>
+          <div class="actions" style="justify-content:flex-end"><button id="send" class="btn" disabled>Enviar projeto</button></div>
+          <div class="progress" id="progress"><div id="bar"></div></div>
+          <p id="message" class="muted"></p>
+        </div>
+        <p class="muted">Dica: não inclua senhas, tokens ou arquivos com credenciais pessoais no ZIP.</p>
+      </section>
+
+      <section class="section" id="arquivos">
+        <div class="page-head"><div><div class="eyebrow">GERENCIAMENTO</div><h1>Gerenciador de arquivos</h1><p class="subtitle">Navegue pelas pastas e edite os arquivos do projeto.</p></div></div>
+        <div class="card">
+          <label class="muted" for="projectSelect">Projeto selecionado</label>
+          <select id="projectSelect" class="form-select"><option value="">Nenhum projeto selecionado</option></select>
+          <div class="actions"><button class="btn" onclick="carregarArquivos()">↻ Atualizar</button><button class="btn secondary" onclick="criarArquivo()">＋ Novo arquivo</button><button class="btn secondary" onclick="criarPasta()">＋ Nova pasta</button></div>
+          <p class="muted" id="caminhoAtual">Pasta: /</p>
+          <div id="fileList"><div class="empty">Selecione um projeto para visualizar os arquivos.</div></div>
+        </div>
+        <div class="card" id="editorCard" style="display:none">
+          <div class="section-title" style="margin-top:0"><h2 id="editorTitle">Editar arquivo</h2><span class="status">Editor</span></div>
+          <textarea id="editor" spellcheck="false"></textarea>
+          <div class="actions"><button id="saveFile" class="btn">Salvar alterações</button><button class="btn secondary" id="deleteFile">Excluir arquivo</button></div>
+          <p id="editorMessage" class="muted"></p>
+        </div>
+      </section>
+
+      <section class="section" id="console">
+        <div class="page-head"><div><div class="eyebrow">ATIVIDADE DO PAINEL</div><h1>Console</h1><p class="subtitle">Histórico local das ações realizadas nesta sessão do painel.</p></div></div>
+        <div class="card"><div class="section-title" style="margin-top:0"><h2>Registro de atividades</h2><span class="status">Painel</span></div><div id="logs">[7MIDIAS HOST] Painel iniciado.</div></div>
+        <p class="muted">Este console registra ações do painel. Ele ainda não exibe logs de execução de bots.</p>
+      </section>
+
+      <section class="section" id="conta">
+        <div class="page-head"><div><div class="eyebrow">PERFIL</div><h1>Minha conta</h1><p class="subtitle">Informações da sua conta conectada.</p></div></div>
+        <div class="card account-detail"><div class="avatar" id="accountAvatar">7</div><div><h2 id="username">Carregando...</h2><p class="muted">Conta conectada pelo Discord</p><p class="muted" id="userId"></p></div></div>
+      </section>
+    </main>
+  </div>
 </div>
-<div class="card">
-<div class="muted">Limite de upload</div>
-<div class="stat">250 MB</div>
-</div>
-<div class="card">
-<div class="muted">Plano atual</div>
-<div class="stat">Gratuito</div>
-</div>
-</div>
-
-<div class="card">
-<h2>Comece agora</h2>
-<p class="muted">Envie seu arquivo ZIP e gerencie os arquivos do projeto.</p>
-<button onclick="pagina('upload')">Enviar meu bot</button>
-</div>
-</section>
-
-<section class="section" id="hospedagens">
-<h1>Minhas hospedagens</h1>
-<p class="muted">Seus projetos enviados.</p>
-<div id="lista">
-<p class="muted">Nenhum projeto enviado ainda.</p>
-</div>
-</section>
-
-<section class="section" id="upload">
-<h1>Enviar bot</h1>
-<div class="card">
-<h2>Upload de arquivo</h2>
-<p class="muted">Selecione um arquivo ZIP de até 250 MB.</p>
-<label class="upload" for="arquivo">Selecionar arquivo ZIP</label>
-<input type="file" id="arquivo" accept=".zip,application/zip">
-<p id="fileName" class="muted">Nenhum arquivo selecionado.</p>
-<button id="send" disabled>Enviar arquivo</button>
-<div class="progress" id="progress"><div id="bar"></div></div>
-<p id="message"></p>
-</div>
-</section>
-
-<section class="section" id="arquivos">
-<h1>Gerenciador de arquivos</h1>
-
-<div class="card">
-<p class="muted">Selecione o projeto que deseja gerenciar.</p>
-<select id="projectSelect">
-<option value="">Nenhum projeto selecionado</option>
-</select>
-
-<div class="actions">
-<button onclick="carregarArquivos()">Atualizar</button>
-<button class="secondary" onclick="criarArquivo()">Novo arquivo</button>
-<button class="secondary" onclick="criarPasta()">Nova pasta</button>
-</div>
-
-<p class="muted" id="caminhoAtual">Pasta: /</p>
-<div id="fileList">
-<p class="muted">Selecione um projeto para visualizar os arquivos.</p>
-</div>
-</div>
-
-<div class="card" id="editorCard" style="display:none">
-<h2 id="editorTitle">Editar arquivo</h2>
-<textarea id="editor" spellcheck="false"></textarea>
-<div class="actions">
-<button id="saveFile">Salvar alterações</button>
-<button class="secondary" id="deleteFile">Excluir arquivo</button>
-</div>
-<p id="editorMessage" class="muted"></p>
-</div>
-</section>
-
-<section class="section" id="console">
-<h1>Console</h1>
-<div class="card">
-<p class="muted">Registro de atividades do painel.</p>
-<div id="logs">[7MIDIAS HOST] Painel iniciado.</div>
-</div>
-</section>
-
-<section class="section" id="conta">
-<h1>Minha conta</h1>
-<div class="card">
-<h2 id="username">Carregando...</h2>
-<p class="muted">Conta conectada pelo Discord.</p>
-<p id="userId"></p>
-</div>
-</section>
-
-</main>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const LIMITE=250*1024*1024;
-
 const arquivo=document.getElementById("arquivo");
 const send=document.getElementById("send");
 const message=document.getElementById("message");
@@ -178,427 +231,40 @@ const progress=document.getElementById("progress");
 const bar=document.getElementById("bar");
 const lista=document.getElementById("lista");
 const logs=document.getElementById("logs");
+let projetos=[],usuarioId="",projetoAtual="",pastaAtual="",arquivoAtual="";
+const nomesPaginas={inicio:"Visão geral",hospedagens:"Hospedagens",upload:"Enviar projeto",arquivos:"Arquivos",console:"Console",conta:"Minha conta"};
 
-let projetos=[];
-let usuarioId="";
-let projetoAtual="";
-let pastaAtual="";
-let arquivoAtual="";
-
-function registrar(texto){
-const hora=new Date().toLocaleTimeString();
-logs.textContent+="\n["+hora+"] "+texto;
-}
-
+function toast(texto){const el=document.getElementById("toast");el.textContent=texto;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3200)}
+function registrar(texto){const hora=new Date().toLocaleTimeString("pt-BR");logs.textContent+="\n["+hora+"] "+texto;logs.scrollTop=logs.scrollHeight}
 function pagina(nome){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-document.getElementById(nome).classList.add("active");
-const botao=document.querySelector('[data-page="'+nome+'"]');
-if(botao)botao.classList.add("active");
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ const sec=document.getElementById(nome);if(!sec)return;sec.classList.add("active");
+ const botao=document.querySelector('nav button[data-page="'+nome+'"]');if(botao)botao.classList.add("active");
+ document.getElementById("currentPage").textContent=nomesPaginas[nome]||nome;
 }
-
-document.querySelectorAll("nav button").forEach(botao=>{
-botao.addEventListener("click",()=>pagina(botao.dataset.page));
-});
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>pagina(b.dataset.page)));
 
 async function carregarConta(){
-try{
-const resposta=await fetch("/api/me",{credentials:"include"});
-if(!resposta.ok){location.href="/";return;}
-
-const dados=await resposta.json();
-const usuario=dados.user;
-
-usuarioId=usuario.id;
-document.getElementById("username").textContent=
-usuario.global_name||usuario.username||"Usuário Discord";
-document.getElementById("userId").textContent="ID Discord: "+usuarioId;
-
-carregarProjetos();
-registrar("Login verificado com sucesso.");
-}catch(erro){
-document.getElementById("username").textContent="Erro ao conectar";
+ try{
+  const resposta=await fetch("/api/me",{credentials:"include"});
+  if(!resposta.ok){location.href="/";return}
+  const dados=await resposta.json(),usuario=dados.user||{};
+  usuarioId=usuario.id||"";
+  const nome=usuario.global_name||usuario.username||"Usuário Discord";
+  document.getElementById("username").textContent=nome;
+  document.getElementById("sideUsername").textContent=nome;
+  document.getElementById("userId").textContent="ID Discord: "+usuarioId;
+  const inicial=nome.trim().charAt(0).toUpperCase()||"7";
+  document.getElementById("sideAvatar").textContent=inicial;
+  document.getElementById("accountAvatar").textContent=inicial;
+  carregarProjetos();registrar("Login verificado com sucesso.");
+ }catch(erro){document.getElementById("username").textContent="Erro ao conectar"}
 }
-}
-
-function salvarProjetos(){
-if(!usuarioId)return;
-localStorage.setItem("7midias_projects_"+usuarioId,JSON.stringify(projetos));
-}
-
+function salvarProjetos(){if(usuarioId)localStorage.setItem("7midias_projects_"+usuarioId,JSON.stringify(projetos))}
 function carregarProjetos(){
-try{
-projetos=JSON.parse(localStorage.getItem("7midias_projects_"+usuarioId)||"[]");
-if(!Array.isArray(projetos))projetos=[];
-}catch(e){projetos=[];}
-
-atualizarLista();
-atualizarSelect();
+ try{projetos=JSON.parse(localStorage.getItem("7midias_projects_"+usuarioId)||"[]");if(!Array.isArray(projetos))projetos=[]}catch(e){projetos=[]}
+ atualizarLista();atualizarSelect();atualizarRecentes();
 }
-
-function atualizarLista(){
-document.getElementById("total").textContent=projetos.length;
-lista.innerHTML="";
-
-if(projetos.length===0){
-lista.textContent="Nenhum projeto enviado ainda.";
-lista.className="muted";
-return;
-}
-
-lista.className="";
-
-projetos.forEach(projeto=>{
-const div=document.createElement("div");
-div.className="bot";
-
-const nome=document.createElement("strong");
-nome.textContent=projeto.name;
-
-const data=document.createElement("p");
-data.className="muted";
-data.textContent="Enviado em: "+projeto.date;
-
-const abrir=document.createElement("button");
-abrir.textContent="Gerenciar arquivos";
-abrir.onclick=()=>{
-selecionarProjeto(projeto.id);
-pagina("arquivos");
-};
-
-div.append(nome,data,abrir);
-lista.appendChild(div);
-});
-}
-
-function atualizarSelect(){
-const select=document.getElementById("projectSelect");
-select.innerHTML='<option value="">Selecione um projeto</option>';
-
-projetos.forEach(projeto=>{
-const option=document.createElement("option");
-option.value=projeto.id;
-option.textContent=projeto.name;
-select.appendChild(option);
-});
-
-if(projetoAtual&&projetos.some(p=>p.id===projetoAtual)){
-select.value=projetoAtual;
-}
-}
-
-function selecionarProjeto(id){
-projetoAtual=id;
-pastaAtual="";
-arquivoAtual="";
-document.getElementById("projectSelect").value=id;
-document.getElementById("editorCard").style.display="none";
-carregarArquivos();
-}
-
-document.getElementById("projectSelect").addEventListener("change",e=>{
-selecionarProjeto(e.target.value);
-});
-
-arquivo.addEventListener("change",()=>{
-const file=arquivo.files[0];
-send.disabled=true;
-message.textContent="";
-
-if(!file){
-fileName.textContent="Nenhum arquivo selecionado.";
-return;
-}
-
-fileName.textContent=file.name;
-
-if(!file.name.toLowerCase().endsWith(".zip")){
-message.textContent="Selecione somente arquivos ZIP.";
-return;
-}
-
-if(file.size>LIMITE){
-message.textContent="O arquivo ultrapassa 250 MB.";
-return;
-}
-
-send.disabled=false;
-message.textContent="Arquivo pronto para envio.";
-});
-
-send.addEventListener("click",()=>{
-const file=arquivo.files[0];
-if(!file)return;
-
-const formData=new FormData();
-formData.append("arquivo",file);
-
-const xhr=new XMLHttpRequest();
-send.disabled=true;
-progress.style.display="block";
-bar.style.width="0%";
-message.textContent="Iniciando envio...";
-
-xhr.open("POST","/api/upload");
-xhr.withCredentials=true;
-
-xhr.upload.onprogress=event=>{
-if(event.lengthComputable){
-const porcentagem=Math.round(event.loaded/event.total*100);
-bar.style.width=porcentagem+"%";
-message.textContent="Enviando: "+porcentagem+"%";
-}
-};
-
-xhr.onload=()=>{
-let resposta={};
-try{resposta=JSON.parse(xhr.responseText);}catch(e){}
-
-if(xhr.status>=200&&xhr.status<300&&resposta.success&&resposta.projectId){
-projetos.push({
-id:resposta.projectId,
-name:file.name,
-date:new Date().toLocaleString("pt-BR")
-});
-
-salvarProjetos();
-atualizarLista();
-atualizarSelect();
-
-message.textContent="✓ "+resposta.message;
-registrar("Projeto enviado e extraído: "+file.name);
-
-arquivo.value="";
-fileName.textContent="Nenhum arquivo selecionado.";
-}else{
-message.textContent=resposta.error||"Erro no envio.";
-registrar("Falha no envio.");
-}
-
-send.disabled=true;
-};
-
-xhr.onerror=()=>{
-message.textContent="Erro de conexão com o servidor.";
-send.disabled=false;
-};
-
-xhr.send(formData);
-});
-
-async function carregarArquivos(){
-if(!projetoAtual){
-document.getElementById("fileList").textContent="Selecione um projeto.";
-return;
-}
-
-const listaArquivos=document.getElementById("fileList");
-listaArquivos.textContent="Carregando arquivos...";
-document.getElementById("caminhoAtual").textContent="Pasta: /"+pastaAtual;
-
-try{
-const url="/api/files?project="+encodeURIComponent(projetoAtual)+
-"&path="+encodeURIComponent(pastaAtual);
-
-const resposta=await fetch(url,{credentials:"include"});
-const dados=await resposta.json();
-
-if(!resposta.ok)throw new Error(dados.error||"Erro ao carregar arquivos.");
-
-listaArquivos.innerHTML="";
-
-if(pastaAtual){
-const voltar=document.createElement("div");
-voltar.className="file-item";
-voltar.textContent="⬅ Voltar";
-voltar.onclick=()=>{
-pastaAtual=pastaAtual.split("/").slice(0,-1).join("/");
-carregarArquivos();
-};
-listaArquivos.appendChild(voltar);
-}
-
-if(!dados.files.length){
-const vazio=document.createElement("p");
-vazio.className="muted";
-vazio.textContent="Esta pasta está vazia.";
-listaArquivos.appendChild(vazio);
-}
-
-dados.files.forEach(item=>{
-const div=document.createElement("div");
-div.className="file-item";
-
-const nome=document.createElement("span");
-nome.className="file-name";
-nome.textContent=(item.type==="folder"?"📁 ":"📄 ")+item.name;
-
-const acao=document.createElement("span");
-acao.className="muted";
-acao.textContent=item.type==="folder"?"Abrir":"Editar";
-
-div.append(nome,acao);
-
-div.onclick=()=>{
-const caminho=pastaAtual?pastaAtual+"/"+item.name:item.name;
-
-if(item.type==="folder"){
-pastaAtual=caminho;
-document.getElementById("editorCard").style.display="none";
-carregarArquivos();
-}else{
-abrirArquivo(caminho);
-}
-};
-
-listaArquivos.appendChild(div);
-});
-
-}catch(erro){
-listaArquivos.textContent=erro.message;
-}
-}
-
-async function abrirArquivo(caminho){
-try{
-const url="/api/files/read?project="+encodeURIComponent(projetoAtual)+
-"&path="+encodeURIComponent(caminho);
-
-const resposta=await fetch(url,{credentials:"include"});
-const dados=await resposta.json();
-
-if(!resposta.ok)throw new Error(dados.error||"Erro ao abrir arquivo.");
-
-arquivoAtual=caminho;
-document.getElementById("editorTitle").textContent="Editando: "+caminho;
-document.getElementById("editor").value=dados.content;
-document.getElementById("editorMessage").textContent="";
-document.getElementById("editorCard").style.display="block";
-
-registrar("Arquivo aberto: "+caminho);
-}catch(erro){
-alert(erro.message);
-}
-}
-
-async function criarArquivo(){
-if(!projetoAtual)return alert("Selecione um projeto primeiro.");
-
-const nome=prompt("Digite o nome do arquivo. Exemplo: index.js");
-if(!nome)return;
-
-try{
-const resposta=await fetch("/api/files/save",{
-method:"POST",
-credentials:"include",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-project:projetoAtual,
-path:pastaAtual?pastaAtual+"/"+nome:nome,
-content:""
-})
-});
-
-const dados=await resposta.json();
-if(!resposta.ok)throw new Error(dados.error||"Não foi possível criar.");
-
-registrar("Arquivo criado: "+nome);
-carregarArquivos();
-}catch(erro){alert(erro.message);}
-}
-
-async function criarPasta(){
-if(!projetoAtual)return alert("Selecione um projeto primeiro.");
-
-const nome=prompt("Digite o nome da pasta:");
-if(!nome)return;
-
-try{
-const resposta=await fetch("/api/files/mkdir",{
-method:"POST",
-credentials:"include",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-project:projetoAtual,
-path:pastaAtual?pastaAtual+"/"+nome:nome
-})
-});
-
-const dados=await resposta.json();
-if(!resposta.ok)throw new Error(dados.error||"Não foi possível criar a pasta.");
-
-registrar("Pasta criada: "+nome);
-carregarArquivos();
-}catch(erro){alert(erro.message);}
-}
-
-document.getElementById("saveFile").addEventListener("click",async()=>{
-if(!arquivoAtual)return;
-
-const botao=document.getElementById("saveFile");
-const aviso=document.getElementById("editorMessage");
-botao.disabled=true;
-aviso.textContent="Salvando...";
-
-try{
-const resposta=await fetch("/api/files/save",{
-method:"POST",
-credentials:"include",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-project:projetoAtual,
-path:arquivoAtual,
-content:document.getElementById("editor").value
-})
-});
-
-const dados=await resposta.json();
-if(!resposta.ok)throw new Error(dados.error||"Erro ao salvar.");
-
-aviso.textContent="Arquivo salvo com sucesso!";
-registrar("Arquivo salvo: "+arquivoAtual);
-}catch(erro){
-aviso.textContent=erro.message;
-}finally{
-botao.disabled=false;
-}
-});
-
-document.getElementById("deleteFile").addEventListener("click",async()=>{
-if(!arquivoAtual)return;
-if(!confirm("Tem certeza que deseja excluir este arquivo?"))return;
-
-try{
-const resposta=await fetch("/api/files/delete",{
-method:"DELETE",
-credentials:"include",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify({
-project:projetoAtual,
-path:arquivoAtual
-})
-});
-
-const dados=await resposta.json();
-if(!resposta.ok)throw new Error(dados.error||"Erro ao excluir.");
-
-registrar("Arquivo excluído: "+arquivoAtual);
-arquivoAtual="";
-document.getElementById("editorCard").style.display="none";
-carregarArquivos();
-}catch(erro){alert(erro.message);}
-});
-
-document.getElementById("logout").addEventListener("click",async()=>{
-try{
-await fetch("/auth/logout",{method:"POST",credentials:"include"});
-}catch(e){}
-location.href="/";
-});
-
-carregarConta();
-</script>
-
-</body>
-</html>
+function criarCardProjeto(projeto){
+ const div=document.createE
