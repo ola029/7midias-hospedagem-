@@ -160,15 +160,15 @@ input[type=file]{display:none}
           <div class="card stat-card"><div class="stat-top">Seu plano <span class="stat-icon">✦</span></div><div class="stat">Gratuito</div><div class="stat-note">Sem cobrança</div></div>
         </div>
         <div class="card welcome">
-          <div class="welcome-copy"><div class="eyebrow">BEM-VINDO À 7MIDIAS</div><h2>Sua central de hospedagem, em um só lugar.</h2><p class="subtitle">Envie seus projetos, organize arquivos e acompanhe as atividades do painel.</p><button class="btn" onclick="pagina('upload')">＋ Enviar novo projeto</button></div>
+          <div class="welcome-copy"><div class="eyebrow">BEM-VINDO À 7MIDIAS</div><h2>Sua central de hospedagem, em um só lugar.</h2><p class="subtitle">Envie seus projetos, organize arquivos e acompanhe as atividades do painel.</p><button class="btn" onclick="window.pagina('upload')">＋ Enviar novo projeto</button></div>
           <div class="welcome-symbol">⌁</div>
         </div>
-        <div class="section-title"><h2>Projetos recentes</h2><button class="btn ghost" onclick="pagina('hospedagens')">Ver todos →</button></div>
+        <div class="section-title"><h2>Projetos recentes</h2><button class="btn ghost" onclick="window.pagina('hospedagens')">Ver todos →</button></div>
         <div id="recentProjects" class="project-list"><div class="empty">Seus projetos aparecerão aqui.</div></div>
       </section>
 
       <section class="section" id="hospedagens">
-        <div class="page-head"><div><div class="eyebrow">SEUS PROJETOS</div><h1>Hospedagens</h1><p class="subtitle">Visualize e organize os projetos que você enviou.</p></div><button class="btn" onclick="pagina('upload')">＋ Novo projeto</button></div>
+        <div class="page-head"><div><div class="eyebrow">SEUS PROJETOS</div><h1>Hospedagens</h1><p class="subtitle">Visualize e organize os projetos que você enviou.</p></div><button class="btn" onclick="window.pagina('upload')">＋ Novo projeto</button></div>
         <div id="lista" class="project-list"><div class="empty">Nenhum projeto enviado ainda.</div></div>
       </section>
 
@@ -234,7 +234,7 @@ const logs=document.getElementById("logs");
 let projetos=[],usuarioId="",projetoAtual="",pastaAtual="",arquivoAtual="";
 const nomesPaginas={inicio:"Visão geral",hospedagens:"Hospedagens",upload:"Enviar projeto",arquivos:"Arquivos",console:"Console",conta:"Minha conta"};
 
-function toast(texto){const el=document.getElementById("toast");el.textContent=texto;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3200)}
+function toast(texto){const el=document.getElementById("toast");if(!el){alert(texto);return}el.textContent=texto;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",3200)}
 function registrar(texto){const hora=new Date().toLocaleTimeString("pt-BR");logs.textContent+="\n["+hora+"] "+texto;logs.scrollTop=logs.scrollHeight}
 function pagina(nome){
  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
@@ -243,7 +243,15 @@ function pagina(nome){
  const botao=document.querySelector('nav button[data-page="'+nome+'"]');if(botao)botao.classList.add("active");
  document.getElementById("currentPage").textContent=nomesPaginas[nome]||nome;
 }
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>pagina(b.dataset.page)));
+// Navegação robusta: funciona também em botões adicionados dinamicamente.
+window.pagina = pagina;
+document.addEventListener("click", (evento) => {
+ const botao = evento.target.closest("[data-page]");
+ if (botao) {
+  evento.preventDefault();
+  pagina(botao.dataset.page);
+ }
+});
 
 async function carregarConta(){
  try{
@@ -263,8 +271,4 @@ async function carregarConta(){
 }
 function salvarProjetos(){if(usuarioId)localStorage.setItem("7midias_projects_"+usuarioId,JSON.stringify(projetos))}
 function carregarProjetos(){
- try{projetos=JSON.parse(localStorage.getItem("7midias_projects_"+usuarioId)||"[]");if(!Array.isArray(projetos))projetos=[]}catch(e){projetos=[]}
- atualizarLista();atualizarSelect();atualizarRecentes();
-}
-function criarCardProjeto(projeto){
- const div=document.createE
+ try{projetos=JSON.parse(localStorage.getItem("7
